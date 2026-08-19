@@ -1,0 +1,19 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# tfvars may contain secrets
+terraform.tfvars
+*.auto.tfvars
+
+# Ignore .terraform.lock.hcl if you want full provider portability;
+# commit it if you want reproducible builds across environments.
+# .terraform.lock.hcl

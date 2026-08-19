@@ -261,6 +261,6 @@ advisory and fast; CI is authoritative and blocking.
 | ------------------------------------ | :---: | :-----: | :---: | ------------------------------ |
 | `.kiro/hooks/` + `scripts/hooks/`    | Yes   | Yes     | Yes   | Requires Node.js 18+ on `PATH` |
 | `.kiro/skills/` + `.kiro/steering/`  | Yes   | Yes     | Yes   | Markdown only, no execution    |
-| `infra/` (CDK)                       | Yes   | Yes     | Yes   | Node.js and AWS credentials    |
+| `infra/` (Terraform)                 | Yes   | Yes     | Yes   | Terraform 1.5+ and AWS credentials |
 | `scripts/quality-gate-aggregator.py` | Yes   | Yes     | Yes   | Python 3.9+ and `requests`     |
 | `.gitlab-ci.yml`                     | —     | —       | Yes   | Assumes a Linux runner         |

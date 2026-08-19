@@ -1,0 +1,7 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# Do NOT commit terraform.tfvars — it may contain sensitive configuration.
+
+environment         = "production"
+notification_email  = "your-team@company.com"
+gitlab_project_path = "your-group/your-project"
+aws_region          = "ap-southeast-2"

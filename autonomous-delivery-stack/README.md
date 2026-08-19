@@ -21,15 +21,16 @@ automatically create Jira tickets.
 
 ## Quick Start
 
-### 1. Deploy AWS Infrastructure (CDK TypeScript)
+### 1. Deploy AWS Infrastructure (Terraform)
 
 ```bash
 cd autonomous-delivery-stack/infra
-npm install
-npx cdk deploy \
-  --context environment=production \
-  --context notificationEmail=your-team@company.com \
-  --context gitlabProjectPath=your-group/your-project
+cp terraform.tfvars.example terraform.tfvars
+# Edit terraform.tfvars with your values
+
+terraform init
+terraform plan
+terraform apply
 ```
 
 ### 2. Store Secrets
@@ -56,11 +57,8 @@ aws secretsmanager put-secret-value \
 ```bash
 cd autonomous-delivery-stack
 
-# Get your bucket name from CDK outputs
-BUCKET=$(aws cloudformation describe-stacks \
-  --stack-name DeliveryStack-production \
-  --query 'Stacks[0].Outputs[?OutputKey==`KnowledgeBucketName`].OutputValue' \
-  --output text)
+# Get your bucket name from Terraform outputs
+BUCKET=$(cd infra && terraform output -raw knowledge_bucket_name)
 
 # Upload knowledge bases
 aws s3 sync ./knowledge-bases/ s3://${BUCKET}/ --delete
@@ -83,7 +81,7 @@ In your GitLab project, go to **Settings → CI/CD → Variables** and add:
 | `AWS_DEFAULT_REGION`    | Variable | No        | No     |
 
 > **Recommended:** Use [GitLab OIDC with AWS](https://docs.gitlab.com/ee/ci/cloud_services/aws/)
-> instead of static credentials. The CloudFormation template includes an OIDC trust policy.
+> instead of static credentials. The Terraform configuration includes an OIDC provider and trust policy.
 
 ### 5. Enable Merge Blocking
 
@@ -192,12 +190,12 @@ autonomous-delivery-stack/
 │   ├── security/
 │   └── documentation/
 ├── infra/
-│   ├── lib/
-│   │   ├── app.ts                    # CDK app entry point
-│   │   └── delivery-stack.ts         # Main CDK stack (S3, Secrets, SNS, IAM)
-│   ├── cdk.json                      # CDK configuration
-│   ├── package.json                  # CDK dependencies
-│   └── tsconfig.json                 # TypeScript configuration
+│   ├── main.tf                       # All resources (S3, Secrets, SNS, IAM, etc.)
+│   ├── variables.tf                  # Input variables
+│   ├── outputs.tf                    # Stack outputs
+│   ├── providers.tf                  # AWS provider configuration
+│   ├── versions.tf                   # Terraform and provider version constraints
+│   └── terraform.tfvars.example      # Example variable values
 ├── ARCHITECTURE.md                   # Architecture diagram and design
 └── README.md                         # This file
 ```
@@ -267,7 +265,7 @@ platform, so the hooks avoid depending on one:
 
 - **Node.js, not shell scripts.** `node scripts/hooks/<name>.js` is a valid
   command in `cmd.exe`, PowerShell, `sh`, and `zsh` alike. Node is already
-  required by `infra/` (CDK), so this adds no new dependency.
+  required by the local hook scripts, so this adds no new dependency.
 - **No `jq` and no `grep`.** Hook event JSON is parsed with `JSON.parse`, and
   pattern matching uses JavaScript regular expressions. The previous Bash
   version required `jq` (not installed by default on any platform) and
@@ -353,7 +351,8 @@ advisory only and won't block merges.
 ## Requirements
 
 - **Kiro CLI** with Pro subscription (for API key / headless mode)
-- **Node.js 18+** — runs the CDK deploy and the local hook scripts
+- **Terraform >= 1.5** — deploys the AWS infrastructure (`infra/`)
+- **Node.js 18+** — runs the local hook scripts
 - **Python 3.9+** with `requests` — runs `quality-gate-aggregator.py` in CI
 - **GitLab** (any tier with "Pipelines must succeed" setting)
 - **AWS Account** with permissions for S3, Secrets Manager, SSM, SNS, IAM
