@@ -54,10 +54,9 @@ function runAws(args) {
   });
 
   if (result.error && result.error.code === 'ENOENT' && process.platform === 'win32') {
-    result = spawnSync('aws', args, {
+    result = spawnSync(process.env.ComSpec || 'cmd.exe', ['/c', 'aws', ...args], {
       encoding: 'utf8',
       windowsHide: true,
-      shell: true,
     });
   }
 

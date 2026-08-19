@@ -81,26 +81,47 @@ resource "aws_s3_bucket_lifecycle_configuration" "knowledge" {
   }
 }
 
+# ─── KMS: Encryption Key ──────────────────────────────────────────────────────
+
+resource "aws_kms_key" "secrets" {
+  description             = "CMK for Delivery Stack secrets and notifications"
+  deletion_window_in_days = 30
+  enable_key_rotation     = true
+
+  tags = {
+    Name = "delivery-stack-${var.environment}-secrets"
+  }
+}
+
+resource "aws_kms_alias" "secrets" {
+  name          = "alias/delivery-stack-${var.environment}-secrets"
+  target_key_id = aws_kms_key.secrets.key_id
+}
+
 # ─── Secrets Manager ──────────────────────────────────────────────────────────
 
 resource "aws_secretsmanager_secret" "kiro_api_key" {
   name        = "delivery-stack/${var.environment}/kiro-api-key"
   description = "Kiro CLI API key for headless agent execution"
+  kms_key_id  = aws_kms_key.secrets.arn
 }
 
 resource "aws_secretsmanager_secret" "gitlab_token" {
   name        = "delivery-stack/${var.environment}/gitlab-token"
   description = "GitLab API token for posting MR comments and status"
+  kms_key_id  = aws_kms_key.secrets.arn
 }
 
 resource "aws_secretsmanager_secret" "jira_token" {
   name        = "delivery-stack/${var.environment}/jira-token"
   description = "Jira API token for creating quality gate tickets"
+  kms_key_id  = aws_kms_key.secrets.arn
 }
 
 resource "aws_secretsmanager_secret" "gitlab_webhook_secret" {
   name        = "delivery-stack/${var.environment}/gitlab-webhook-secret"
   description = "Secret for validating GitLab webhook payloads"
+  kms_key_id  = aws_kms_key.secrets.arn
 }
 
 resource "random_password" "gitlab_webhook_secret" {
@@ -146,8 +167,9 @@ resource "aws_ssm_parameter" "agent_config" {
 # ─── SNS: Notifications ──────────────────────────────────────────────────────
 
 resource "aws_sns_topic" "alerts" {
-  name         = "delivery-stack-${var.environment}-alerts"
-  display_name = "AI Quality Gate Alerts"
+  name              = "delivery-stack-${var.environment}-alerts"
+  display_name      = "AI Quality Gate Alerts"
+  kms_master_key_id = aws_kms_key.secrets.arn
 }
 
 resource "aws_sns_topic_subscription" "email" {
