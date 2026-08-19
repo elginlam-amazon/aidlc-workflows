@@ -1,0 +1,28 @@
+# Line ending normalization for cross-platform checkouts.
+#
+# Without this, a Windows clone with core.autocrlf=true rewrites text files to
+# CRLF. Node tolerates CRLF, but any future shell script would fail with
+# "bad interpreter: /bin/bash^M", and CRLF in JSON/YAML trips some parsers.
+# Forcing LF keeps every checkout byte-identical regardless of platform.
+
+* text=auto eol=lf
+
+# Hook scripts and CI config must be LF: they are read by interpreters and
+# runners that treat a trailing CR as part of the token.
+*.js   text eol=lf
+*.mjs  text eol=lf
+*.cjs  text eol=lf
+*.py   text eol=lf
+*.sh   text eol=lf
+*.json text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.md   text eol=lf
+*.ts   text eol=lf
+
+# Binary assets: never transform.
+*.png  binary
+*.jpg  binary
+*.gif  binary
+*.zip  binary
+*.pdf  binary

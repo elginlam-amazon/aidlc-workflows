@@ -1,0 +1,51 @@
+{
+  "issues": [],
+  "warnings": [
+    "Node 'pipeline:.github/workflows/docs.yml' has no edges (orphan)",
+    "Node 'config:.github/ISSUE_TEMPLATE/config.yml' has no edges (orphan)",
+    "Node 'config:.gitignore' has no edges (orphan)",
+    "Node 'document:scripts/aidlc-evaluator/README.md' has no edges (orphan)",
+    "Node 'document:scripts/aidlc-evaluator/CONTRIBUTING.md' has no edges (orphan)",
+    "Node 'document:scripts/aidlc-evaluator/FAQ.md' has no edges (orphan)",
+    "Node 'document:scripts/aidlc-evaluator/docs/file-structure.md' has no edges (orphan)",
+    "Node 'file:scripts/aidlc-evaluator/scripts/regenerate_single_report.py' has no edges (orphan)",
+    "Node 'file:scripts/aidlc-evaluator/packages/reporting/src/reporting/render_html.py' has no edges (orphan)",
+    "Node 'file:scripts/aidlc-evaluator/packages/reporting/src/reporting/render_md.py' has no edges (orphan)",
+    "Node 'file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/fetcher.py' has no edges (orphan)",
+    "Node 'file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/render_html.py' has no edges (orphan)",
+    "Node 'file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/render_md.py' has no edges (orphan)",
+    "Node 'file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/render_yaml.py' has no edges (orphan)",
+    "Node 'file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/sparkline.py' has no edges (orphan)",
+    "Node 'file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/cursor.py' has no edges (orphan)",
+    "Node 'file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/cline.py' has no edges (orphan)",
+    "Node 'file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/copilot.py' has no edges (orphan)",
+    "Node 'file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/windsurf.py' has no edges (orphan)",
+    "Node 'file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/antigravity.py' has no edges (orphan)",
+    "Node 'file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapters/claude_code.py' has no edges (orphan)"
+  ],
+  "stats": {
+    "totalNodes": 214,
+    "totalEdges": 264,
+    "totalLayers": 16,
+    "tourSteps": 13,
+    "nodeTypes": {
+      "document": 64,
+      "pipeline": 9,
+      "config": 19,
+      "service": 1,
+      "file": 75,
+      "class": 20,
+      "function": 26
+    },
+    "edgeTypes": {
+      "depends_on": 40,
+      "related": 39,
+      "documents": 44,
+      "triggers": 3,
+      "configures": 14,
+      "calls": 22,
+      "imports": 56,
+      "contains": 46
+    }
+  }
+}

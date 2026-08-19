@@ -1,0 +1,618 @@
+{
+  "nodes": [
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "type": "document",
+      "name": "Core Workflow",
+      "filePath": "aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "summary": "The main AI-DLC workflow definition that orchestrates the three-phase adaptive software development lifecycle (Inception, Construction, Operations). It defines all stages, their execution conditions, mandatory rules for content validation, question formatting, extensions loading, and the complete directory structure for generated artifacts.",
+      "tags": ["workflow", "rules", "core", "inception", "construction", "operations"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/common/process-overview.md",
+      "type": "document",
+      "name": "Process Overview",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/common/process-overview.md",
+      "summary": "Technical reference providing a detailed overview of the AI-DLC three-phase lifecycle with a Mermaid diagram showing all stages, their execution conditions (ALWAYS/CONDITIONAL), and flow relationships. Serves as the AI model's context-loading reference.",
+      "tags": ["workflow", "common", "overview", "reference"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/common/question-format-guide.md",
+      "type": "document",
+      "name": "Question Format Guide",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/common/question-format-guide.md",
+      "summary": "Mandatory formatting rules for all questions asked during the workflow. Defines the multiple-choice format with [Answer]: tags, file naming conventions, the requirement to always include an 'Other' option, contradiction/ambiguity detection procedures, and clarification question workflows.",
+      "tags": ["common", "rules", "questions", "format", "mandatory"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/common/error-handling.md",
+      "type": "document",
+      "name": "Error Handling",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/common/error-handling.md",
+      "summary": "Comprehensive error handling and recovery procedures covering all stages of the workflow. Defines error severity levels (Critical/High/Medium/Low), stage-specific error handling, recovery procedures for partial completion, corrupted state, missing artifacts, and session resumption errors.",
+      "tags": ["common", "rules", "error-handling", "recovery"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/common/workflow-changes.md",
+      "type": "document",
+      "name": "Workflow Changes",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/common/workflow-changes.md",
+      "summary": "Guidance for handling mid-workflow changes including adding/skipping stages, restarting stages, changing depth levels, pausing/resuming workflows, and modifying architectural decisions. Includes a decision tree and logging requirements for all change requests.",
+      "tags": ["common", "rules", "workflow", "changes", "flexibility"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/common/terminology.md",
+      "type": "document",
+      "name": "Terminology",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/common/terminology.md",
+      "summary": "Glossary defining core AI-DLC terminology including Phase vs Stage distinction, three-phase lifecycle definitions, architecture terms (Unit of Work, Service, Module, Component), stage terminology (Planning vs Generation), depth levels, and artifact types.",
+      "tags": ["common", "reference", "terminology", "glossary"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/common/ascii-diagram-standards.md",
+      "type": "document",
+      "name": "ASCII Diagram Standards",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/common/ascii-diagram-standards.md",
+      "summary": "Mandatory standards for ASCII diagrams requiring basic ASCII characters only (+ - | ^ v < >). Defines patterns for boxes, nested boxes, arrows, horizontal/vertical flows, and a critical character width rule requiring consistent line lengths within boxes.",
+      "tags": ["common", "rules", "diagrams", "standards", "validation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/common/content-validation.md",
+      "type": "document",
+      "name": "Content Validation",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/common/content-validation.md",
+      "summary": "Mandatory content validation rules that must be applied before creating any file. Covers ASCII diagram validation (referencing ascii-diagram-standards.md), Mermaid diagram syntax checking with fallback content, special character escaping, and a pre-creation validation checklist.",
+      "tags": ["common", "rules", "validation", "mandatory"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/common/depth-levels.md",
+      "type": "document",
+      "name": "Depth Levels",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/common/depth-levels.md",
+      "summary": "Explains how AI-DLC adapts detail level to problem complexity. Clarifies that stage selection is binary (execute/skip) while detail within artifacts is adaptive. Lists factors influencing detail level including request clarity, complexity, scope, risk, and user preferences.",
+      "tags": ["common", "rules", "adaptive", "depth"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/common/overconfidence-prevention.md",
+      "type": "document",
+      "name": "Overconfidence Prevention",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/common/overconfidence-prevention.md",
+      "summary": "Guide to prevent AI overconfidence by ensuring sufficient clarifying questions are asked. Documents the root cause (directives encouraging skipping questions), the solution (default to asking when in doubt), and provides new guiding principles for question generation, answer analysis, and follow-up questions.",
+      "tags": ["common", "rules", "quality", "questions"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/common/session-continuity.md",
+      "type": "document",
+      "name": "Session Continuity",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/common/session-continuity.md",
+      "summary": "Templates and instructions for resuming AI-DLC workflows across sessions. Defines the welcome-back prompt format, mandatory context loading per stage, smart context loading strategy, and error handling references for missing/corrupted artifacts during resumption.",
+      "tags": ["common", "rules", "session", "continuity", "resumption"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/common/welcome-message.md",
+      "type": "document",
+      "name": "Welcome Message",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/common/welcome-message.md",
+      "summary": "User-facing welcome message displayed once at the start of any AI-DLC workflow. Contains an ASCII workflow diagram, explanations of the three phases, key principles, and description of what happens next. Serves as the user's introduction to the methodology.",
+      "tags": ["common", "user-facing", "welcome", "introduction"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/inception/application-design.md",
+      "type": "document",
+      "name": "Application Design",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/inception/application-design.md",
+      "summary": "Detailed steps for the Application Design stage focusing on high-level component identification, method signatures, service layer design, and component dependencies. Includes question generation with answer analysis, mandatory follow-up for ambiguities, and artifact generation (components.md, services.md, component-dependency.md).",
+      "tags": ["inception", "design", "components", "services", "architecture"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/inception/requirements-analysis.md",
+      "type": "document",
+      "name": "Requirements Analysis",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/inception/requirements-analysis.md",
+      "summary": "Adaptive requirements analysis stage that always executes with varying depth (minimal/standard/comprehensive). Covers intent analysis, request classification, extension opt-in prompts, proactive question generation, answer validation, and requirements document generation with structured completion messages.",
+      "tags": ["inception", "requirements", "analysis", "adaptive", "mandatory"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/inception/reverse-engineering.md",
+      "type": "document",
+      "name": "Reverse Engineering",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/inception/reverse-engineering.md",
+      "summary": "Comprehensive analysis of existing codebases for brownfield projects. Generates business overview, architecture documentation, code structure, API documentation, component inventory, technology stack, dependencies, and code quality assessments. Includes multi-package discovery and infrastructure/build system analysis.",
+      "tags": ["inception", "reverse-engineering", "brownfield", "analysis", "documentation"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/inception/units-generation.md",
+      "type": "document",
+      "name": "Units Generation",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/inception/units-generation.md",
+      "summary": "Decomposes the system into manageable units of work through a two-part process (Planning then Generation). Generates unit definitions, dependency matrices, and story-to-unit mappings. Requires Application Design as prerequisite and produces artifacts that drive the per-unit construction loop.",
+      "tags": ["inception", "units", "decomposition", "planning", "generation"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/inception/user-stories.md",
+      "type": "document",
+      "name": "User Stories",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/inception/user-stories.md",
+      "summary": "Conditional stage for converting requirements into user-centered stories with acceptance criteria. Includes intelligent assessment guidelines for when to execute, a two-part process (Planning + Generation), comprehensive question categories, INVEST criteria compliance, and persona creation.",
+      "tags": ["inception", "user-stories", "personas", "requirements", "conditional"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/inception/workflow-planning.md",
+      "type": "document",
+      "name": "Workflow Planning",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/inception/workflow-planning.md",
+      "summary": "Always-execute stage that determines which phases to run and creates the comprehensive execution plan. Performs detailed scope/impact analysis, component relationship mapping, risk assessment, phase determination logic, multi-module coordination (brownfield), and generates the Mermaid workflow visualization.",
+      "tags": ["inception", "planning", "execution-plan", "mandatory", "workflow"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/inception/workspace-detection.md",
+      "type": "document",
+      "name": "Workspace Detection",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/inception/workspace-detection.md",
+      "summary": "First always-execute stage that determines workspace state (greenfield vs brownfield), checks for existing AI-DLC projects to resume, scans for source code and build systems, creates the initial aidlc-state.md file, and determines the next phase to execute.",
+      "tags": ["inception", "workspace", "detection", "mandatory", "initialization"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/construction/build-and-test.md",
+      "type": "document",
+      "name": "Build and Test",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/construction/build-and-test.md",
+      "summary": "Always-execute final construction stage that generates comprehensive build and test instructions after all units are complete. Creates separate instruction files for build, unit tests, integration tests, performance tests, and additional test types (contract, security, e2e), plus a summary document.",
+      "tags": ["construction", "build", "test", "mandatory", "verification"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/construction/code-generation.md",
+      "type": "document",
+      "name": "Code Generation",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/construction/code-generation.md",
+      "summary": "Always-execute per-unit stage with two parts: Planning (creates detailed code generation plan with explicit steps) and Generation (executes the plan to produce code, tests, and artifacts). Includes critical rules for code location, brownfield file modification, automation-friendly UI code, and structure patterns by project type.",
+      "tags": ["construction", "code-generation", "implementation", "mandatory", "per-unit"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/construction/functional-design.md",
+      "type": "document",
+      "name": "Functional Design",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/construction/functional-design.md",
+      "summary": "Conditional per-unit stage for detailed technology-agnostic business logic design. Produces business logic models, business rules, domain entities, and optionally frontend component designs. Builds upon Application Design from inception and feeds into Code Generation.",
+      "tags": ["construction", "design", "business-logic", "per-unit", "conditional"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/construction/infrastructure-design.md",
+      "type": "document",
+      "name": "Infrastructure Design",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/construction/infrastructure-design.md",
+      "summary": "Conditional per-unit stage that maps logical software components to actual infrastructure services (AWS, Azure, GCP, on-premise). Generates infrastructure design and deployment architecture documents with questions covering compute, storage, messaging, networking, and monitoring infrastructure.",
+      "tags": ["construction", "infrastructure", "deployment", "per-unit", "conditional"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/construction/nfr-design.md",
+      "type": "document",
+      "name": "NFR Design",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/construction/nfr-design.md",
+      "summary": "Conditional per-unit stage that incorporates NFR requirements into unit design using patterns and logical components. Produces NFR design patterns and logical components documents covering resilience, scalability, performance, and security patterns.",
+      "tags": ["construction", "nfr", "design", "patterns", "per-unit", "conditional"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/construction/nfr-requirements.md",
+      "type": "document",
+      "name": "NFR Requirements",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/construction/nfr-requirements.md",
+      "summary": "Conditional per-unit stage that determines non-functional requirements and makes tech stack decisions. Covers scalability, performance, availability, security, reliability, maintainability, and usability requirements through comprehensive question generation and answer analysis.",
+      "tags": ["construction", "nfr", "requirements", "tech-stack", "per-unit", "conditional"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/extensions/resiliency/baseline/resiliency-baseline.md",
+      "type": "document",
+      "name": "Resiliency Baseline Rules",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/extensions/resiliency/baseline/resiliency-baseline.md",
+      "summary": "Mandatory cross-cutting resiliency constraints organized across six pillars: Business Goals, Change Management, Integrated Observability, High Availability, Disaster Recovery, and Continuous Improvement. Contains 15 rules (RESILIENCY-01 to RESILIENCY-15) with verification criteria, blocking finding behavior, and user decision points for DR strategy, CI/CD, and regional topology.",
+      "tags": ["extension", "resiliency", "rules", "blocking", "cross-cutting"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/extensions/resiliency/baseline/resiliency-baseline.opt-in.md",
+      "type": "document",
+      "name": "Resiliency Baseline Opt-In",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/extensions/resiliency/baseline/resiliency-baseline.opt-in.md",
+      "summary": "Opt-in prompt for the Resiliency Baseline extension presented during Requirements Analysis. Offers Yes (apply as directional best practices for business-critical workloads) or No (skip for PoCs/prototypes) options with explanation of what the extension is and is not.",
+      "tags": ["extension", "resiliency", "opt-in", "prompt"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/extensions/security/baseline/security-baseline.md",
+      "type": "document",
+      "name": "Security Baseline Rules",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/extensions/security/baseline/security-baseline.md",
+      "summary": "Mandatory cross-cutting security constraints with 15 rules (SECURITY-01 to SECURITY-15) covering encryption, access logging, application logging, HTTP headers, input validation, least-privilege access, network configuration, application access control, hardening, supply chain security, secure design, authentication, integrity verification, alerting, and exception handling. Maps to OWASP Top 10.",
+      "tags": ["extension", "security", "rules", "blocking", "cross-cutting", "owasp"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/extensions/security/baseline/security-baseline.opt-in.md",
+      "type": "document",
+      "name": "Security Baseline Opt-In",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/extensions/security/baseline/security-baseline.opt-in.md",
+      "summary": "Opt-in prompt for the Security Baseline extension presented during Requirements Analysis. Offers Yes (enforce all SECURITY rules as blocking constraints for production-grade apps) or No (skip for PoCs/prototypes) options.",
+      "tags": ["extension", "security", "opt-in", "prompt"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/extensions/testing/property-based/property-based-testing.md",
+      "type": "document",
+      "name": "Property-Based Testing Rules",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/extensions/testing/property-based/property-based-testing.md",
+      "summary": "Cross-cutting testing extension with 10 rules (PBT-01 to PBT-10) enforcing property-based testing for code with identifiable properties. Covers property identification during design, round-trip/invariant/idempotency properties, oracle testing, stateful PBT, generator quality, shrinking/reproducibility, framework selection, and complementary testing strategy.",
+      "tags": ["extension", "testing", "property-based", "rules", "blocking", "cross-cutting"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/extensions/testing/property-based/property-based-testing.opt-in.md",
+      "type": "document",
+      "name": "Property-Based Testing Opt-In",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/extensions/testing/property-based/property-based-testing.opt-in.md",
+      "summary": "Opt-in prompt for the Property-Based Testing extension with three enforcement levels: Yes (full enforcement), Partial (only pure functions and serialization), or No (skip for simple CRUD/UI projects).",
+      "tags": ["extension", "testing", "opt-in", "prompt"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:aidlc-rules/aws-aidlc-rule-details/operations/operations.md",
+      "type": "document",
+      "name": "Operations (Placeholder)",
+      "filePath": "aidlc-rules/aws-aidlc-rule-details/operations/operations.md",
+      "summary": "Placeholder document for the future Operations phase. Notes that deployment, monitoring, incident response, and maintenance workflows will be added in future versions. Currently all build/test activities are handled in the Construction phase.",
+      "tags": ["operations", "placeholder", "future"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/common/process-overview.md",
+      "type": "depends_on",
+      "label": "Core workflow loads process overview at workflow start"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/common/session-continuity.md",
+      "type": "depends_on",
+      "label": "Core workflow loads session continuity guidance at start"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/common/content-validation.md",
+      "type": "depends_on",
+      "label": "Core workflow mandates content validation before file creation"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/common/question-format-guide.md",
+      "type": "depends_on",
+      "label": "Core workflow mandates question format guide for all questions"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/common/welcome-message.md",
+      "type": "depends_on",
+      "label": "Core workflow loads welcome message at workflow start"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/inception/workspace-detection.md",
+      "type": "depends_on",
+      "label": "Core workflow loads workspace detection steps"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/inception/reverse-engineering.md",
+      "type": "depends_on",
+      "label": "Core workflow loads reverse engineering steps (brownfield)"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/inception/requirements-analysis.md",
+      "type": "depends_on",
+      "label": "Core workflow loads requirements analysis steps"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/inception/user-stories.md",
+      "type": "depends_on",
+      "label": "Core workflow loads user stories steps (conditional)"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/inception/workflow-planning.md",
+      "type": "depends_on",
+      "label": "Core workflow loads workflow planning steps"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/inception/application-design.md",
+      "type": "depends_on",
+      "label": "Core workflow loads application design steps (conditional)"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/inception/units-generation.md",
+      "type": "depends_on",
+      "label": "Core workflow loads units generation steps (conditional)"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/construction/functional-design.md",
+      "type": "depends_on",
+      "label": "Core workflow loads functional design steps (per-unit)"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/construction/nfr-requirements.md",
+      "type": "depends_on",
+      "label": "Core workflow loads NFR requirements steps (per-unit)"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/construction/nfr-design.md",
+      "type": "depends_on",
+      "label": "Core workflow loads NFR design steps (per-unit)"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/construction/infrastructure-design.md",
+      "type": "depends_on",
+      "label": "Core workflow loads infrastructure design steps (per-unit)"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/construction/code-generation.md",
+      "type": "depends_on",
+      "label": "Core workflow loads code generation steps (per-unit)"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/construction/build-and-test.md",
+      "type": "depends_on",
+      "label": "Core workflow loads build and test steps"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/common/content-validation.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/common/ascii-diagram-standards.md",
+      "type": "depends_on",
+      "label": "Content validation references ASCII diagram standards for validation"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/common/session-continuity.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/common/error-handling.md",
+      "type": "depends_on",
+      "label": "Session continuity references error handling for recovery procedures"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/common/process-overview.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/common/welcome-message.md",
+      "type": "related",
+      "label": "Both describe the three-phase lifecycle for different audiences"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/common/overconfidence-prevention.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/common/question-format-guide.md",
+      "type": "related",
+      "label": "Overconfidence prevention complements question format by ensuring sufficient questions are asked"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/common/depth-levels.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/inception/workflow-planning.md",
+      "type": "related",
+      "label": "Depth levels inform workflow planning's stage determination"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/inception/workspace-detection.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/inception/reverse-engineering.md",
+      "type": "related",
+      "label": "Workspace detection determines if reverse engineering is needed"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/inception/reverse-engineering.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/inception/requirements-analysis.md",
+      "type": "related",
+      "label": "Reverse engineering artifacts feed into requirements analysis"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/inception/requirements-analysis.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/inception/user-stories.md",
+      "type": "related",
+      "label": "Requirements analysis outputs feed into user story creation"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/inception/user-stories.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/inception/workflow-planning.md",
+      "type": "related",
+      "label": "User stories inform workflow planning decisions"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/inception/workflow-planning.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/common/content-validation.md",
+      "type": "depends_on",
+      "label": "Workflow planning must load content validation rules"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/inception/application-design.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/inception/units-generation.md",
+      "type": "related",
+      "label": "Application design is prerequisite for units generation"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/inception/units-generation.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/construction/functional-design.md",
+      "type": "related",
+      "label": "Units generation outputs drive per-unit functional design"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/construction/functional-design.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/construction/nfr-requirements.md",
+      "type": "related",
+      "label": "Functional design precedes NFR requirements in per-unit loop"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/construction/nfr-requirements.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/construction/nfr-design.md",
+      "type": "related",
+      "label": "NFR requirements feed into NFR design"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/construction/nfr-design.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/construction/infrastructure-design.md",
+      "type": "related",
+      "label": "NFR design informs infrastructure design decisions"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/construction/infrastructure-design.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/construction/code-generation.md",
+      "type": "related",
+      "label": "Infrastructure design precedes code generation in per-unit loop"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/construction/code-generation.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/construction/build-and-test.md",
+      "type": "related",
+      "label": "Code generation must complete for all units before build and test"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/extensions/resiliency/baseline/resiliency-baseline.opt-in.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/extensions/resiliency/baseline/resiliency-baseline.md",
+      "type": "documents",
+      "label": "Opt-in prompt gates loading of full resiliency rules"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/extensions/security/baseline/security-baseline.opt-in.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/extensions/security/baseline/security-baseline.md",
+      "type": "documents",
+      "label": "Opt-in prompt gates loading of full security rules"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/extensions/testing/property-based/property-based-testing.opt-in.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/extensions/testing/property-based/property-based-testing.md",
+      "type": "documents",
+      "label": "Opt-in prompt gates loading of full PBT rules"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/inception/requirements-analysis.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/extensions/security/baseline/security-baseline.opt-in.md",
+      "type": "related",
+      "label": "Requirements analysis presents security extension opt-in prompt"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/inception/requirements-analysis.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/extensions/resiliency/baseline/resiliency-baseline.opt-in.md",
+      "type": "related",
+      "label": "Requirements analysis presents resiliency extension opt-in prompt"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/inception/requirements-analysis.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/extensions/testing/property-based/property-based-testing.opt-in.md",
+      "type": "related",
+      "label": "Requirements analysis presents PBT extension opt-in prompt"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/extensions/resiliency/baseline/resiliency-baseline.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/construction/nfr-design.md",
+      "type": "related",
+      "label": "Resiliency rules apply as cross-cutting constraints during NFR design"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/extensions/resiliency/baseline/resiliency-baseline.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/construction/infrastructure-design.md",
+      "type": "related",
+      "label": "Resiliency rules constrain infrastructure design decisions"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/extensions/security/baseline/security-baseline.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/construction/code-generation.md",
+      "type": "related",
+      "label": "Security rules apply as cross-cutting constraints during code generation"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/extensions/security/baseline/security-baseline.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/construction/infrastructure-design.md",
+      "type": "related",
+      "label": "Security rules constrain infrastructure design (encryption, network, access)"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/extensions/testing/property-based/property-based-testing.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/construction/functional-design.md",
+      "type": "related",
+      "label": "PBT-01 requires property identification during functional design"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/extensions/testing/property-based/property-based-testing.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/construction/code-generation.md",
+      "type": "related",
+      "label": "PBT rules enforce property-based test generation during code generation"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/extensions/testing/property-based/property-based-testing.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/construction/build-and-test.md",
+      "type": "related",
+      "label": "PBT-08 requires seed logging and CI integration in build and test"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/construction/build-and-test.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/operations/operations.md",
+      "type": "related",
+      "label": "Build and test is the last active stage before operations placeholder"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/common/terminology.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/common/depth-levels.md",
+      "type": "related",
+      "label": "Terminology defines depth level terms referenced by depth-levels guide"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/common/error-handling.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/common/workflow-changes.md",
+      "type": "related",
+      "label": "Both cover recovery and handling of non-standard workflow situations"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/inception/application-design.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/common/overconfidence-prevention.md",
+      "type": "depends_on",
+      "label": "Application design references overconfidence prevention for question generation"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/inception/requirements-analysis.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/common/depth-levels.md",
+      "type": "depends_on",
+      "label": "Requirements analysis references depth-levels for adaptive depth explanation"
+    },
+    {
+      "source": "document:aidlc-rules/aws-aidlc-rule-details/inception/workflow-planning.md",
+      "target": "document:aidlc-rules/aws-aidlc-rule-details/common/depth-levels.md",
+      "type": "depends_on",
+      "label": "Workflow planning references depth-levels for adaptive detail explanation"
+    }
+  ]
+}

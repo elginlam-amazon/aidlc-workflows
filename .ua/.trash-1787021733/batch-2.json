@@ -1,0 +1,903 @@
+{
+  "nodes": [
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Main project README. Comprehensive user-facing documentation covering AI-DLC methodology overview, platform-specific setup instructions (Kiro, Amazon Q, Cursor, Cline, Claude Code, GitHub Copilot, OpenAI Codex), three-phase workflow (Inception→Construction→Operations), extensions system, supporting tools (evaluator, design reviewer, traceability, code reviewer), tenets, prerequisites, troubleshooting, and version control recommendations.",
+      "tags": ["documentation", "setup", "user-guide", "platforms", "methodology"],
+      "complexity": "high"
+    },
+    {
+      "id": "document:AGENTS.md",
+      "type": "document",
+      "name": "AGENTS.md",
+      "filePath": "AGENTS.md",
+      "summary": "Cross-agent project guidance file. Describes repository structure, key documentation paths, setup commands (markdownlint, evaluator tests), code style conventions (conventional commits, markdownlint config), testing instructions, PR requirements (conventional commit titles, contributor statement), security scanner summary table, and important constraints (folder naming contracts, no duplication).",
+      "tags": ["agent-instructions", "conventions", "ci-cd", "security"],
+      "complexity": "medium"
+    },
+    {
+      "id": "document:CONTRIBUTING.md",
+      "type": "document",
+      "name": "CONTRIBUTING.md",
+      "filePath": "CONTRIBUTING.md",
+      "summary": "Contribution guidelines covering tenets, rule contribution process, directory structure constraints (aws-aidlc-rules/ and aws-aidlc-rule-details/ are public contract), testing requirements, bug/feature reporting, PR submission process with conventional commits, AI-generated contribution policy, and security issue notification via AWS vulnerability reporting.",
+      "tags": ["contributing", "conventions", "open-source"],
+      "complexity": "low"
+    },
+    {
+      "id": "document:CODE_OF_CONDUCT.md",
+      "type": "document",
+      "name": "CODE_OF_CONDUCT.md",
+      "filePath": "CODE_OF_CONDUCT.md",
+      "summary": "Brief code of conduct adopting the Amazon Open Source Code of Conduct with links to FAQ and contact email.",
+      "tags": ["governance", "open-source"],
+      "complexity": "trivial"
+    },
+    {
+      "id": "document:LICENSE",
+      "type": "document",
+      "name": "LICENSE",
+      "filePath": "LICENSE",
+      "summary": "MIT No Attribution (MIT-0) license. Permits unrestricted use, copy, modify, merge, publish, distribute, sublicense, and sell without requiring attribution.",
+      "tags": ["license", "open-source", "mit-0"],
+      "complexity": "trivial"
+    },
+    {
+      "id": "document:CHANGELOG.md",
+      "type": "document",
+      "name": "CHANGELOG.md",
+      "filePath": "CHANGELOG.md",
+      "summary": "Auto-generated changelog (via git-cliff) documenting all releases from v0.1.0 through v1.0.1. Covers features, bug fixes, CI/CD changes, documentation updates, and dependency bumps organized by conventional commit groups.",
+      "tags": ["changelog", "releases", "auto-generated"],
+      "complexity": "medium"
+    },
+    {
+      "id": "document:docs/ADMINISTRATIVE_GUIDE.md",
+      "type": "document",
+      "name": "ADMINISTRATIVE_GUIDE.md",
+      "filePath": "docs/ADMINISTRATIVE_GUIDE.md",
+      "summary": "Comprehensive CI/CD infrastructure documentation. Covers repository overview, CI/CD architecture with mermaid diagrams (4 pipelines: release, CI, security scanning, PR validation), detailed workflow references for all 6+ workflows, protected environments (codebuild), secrets/variables inventory, permissions model (deny-all-then-grant), security posture (supply-chain, OIDC, least-privilege), code ownership (CODEOWNERS), changelog-first release process, and pinned version update guidance.",
+      "tags": ["admin", "ci-cd", "security", "workflows", "release-process", "permissions"],
+      "complexity": "high"
+    },
+    {
+      "id": "document:docs/DEVELOPERS_GUIDE.md",
+      "type": "document",
+      "name": "DEVELOPERS_GUIDE.md",
+      "filePath": "docs/DEVELOPERS_GUIDE.md",
+      "summary": "Developer guide covering running CodeBuild locally (prerequisites, script options, architecture detection), and detailed security scanner documentation (Bandit, Semgrep, Grype, Gitleaks, Checkov, ClamAV) with failure thresholds, remediation instructions, inline suppression patterns, and running GitHub Actions locally with 'act'.",
+      "tags": ["developer-guide", "codebuild", "security-scanners", "local-development"],
+      "complexity": "high"
+    },
+    {
+      "id": "document:docs/GENERATED_DOCS_REFERENCE.md",
+      "type": "document",
+      "name": "GENERATED_DOCS_REFERENCE.md",
+      "filePath": "docs/GENERATED_DOCS_REFERENCE.md",
+      "summary": "Complete reference for the aidlc-docs/ directory structure generated during AI-DLC workflows. Documents all possible artifacts across Inception (plans, reverse-engineering, requirements, user-stories, application-design), Construction (per-unit functional/NFR/infrastructure design, code generation, build-and-test), and Operations phases with conditional notes.",
+      "tags": ["reference", "generated-artifacts", "methodology"],
+      "complexity": "medium"
+    },
+    {
+      "id": "document:docs/WORKING-WITH-AIDLC.md",
+      "type": "document",
+      "name": "WORKING-WITH-AIDLC.md",
+      "filePath": "docs/WORKING-WITH-AIDLC.md",
+      "summary": "User guide for effective AI-DLC interaction. Covers general rules (asking questions without changing files, question→doc→approval flow, context management, batching prompts, loading external files, independent critiques, depth levels), Inception phase tips (preparing inputs, kicking off projects, answering requirements, parallel review), Construction phase tips (design review, code generation planning/execution, build/test), and the 'Never Vibe Code' principle (always update design before code).",
+      "tags": ["user-guide", "methodology", "best-practices", "interaction-patterns"],
+      "complexity": "high"
+    },
+    {
+      "id": "document:docs/writing-inputs/inputs-quickstart.md",
+      "type": "document",
+      "name": "inputs-quickstart.md",
+      "filePath": "docs/writing-inputs/inputs-quickstart.md",
+      "summary": "Quick-start guide explaining what Vision and Technical Environment documents are, their minimum viable content for both greenfield and brownfield projects, and how AI-DLC uses them. Includes tables showing required sections, file overview of the writing-inputs directory.",
+      "tags": ["quickstart", "writing-inputs", "vision", "technical-environment"],
+      "complexity": "low"
+    },
+    {
+      "id": "document:docs/writing-inputs/technical-environment-guide.md",
+      "type": "document",
+      "name": "technical-environment-guide.md",
+      "filePath": "docs/writing-inputs/technical-environment-guide.md",
+      "summary": "Full guide for writing Technical Environment documents. Covers project summary, programming languages (required/permitted/prohibited), frameworks and libraries, cloud services, architecture patterns, security requirements, testing standards, and example code patterns. Distinguishes greenfield vs brownfield contexts.",
+      "tags": ["guide", "technical-environment", "standards", "writing-inputs"],
+      "complexity": "high"
+    },
+    {
+      "id": "document:docs/writing-inputs/vision-document-guide.md",
+      "type": "document",
+      "name": "vision-document-guide.md",
+      "filePath": "docs/writing-inputs/vision-document-guide.md",
+      "summary": "Full guide for writing Vision documents. Covers Executive Summary, Business Context (problem statement, drivers, users, constraints, metrics), Full Scope Vision (feature areas, integrations, user journeys, scalability), MVP Scope (features in/out, journeys, constraints, definition of done), Risks and Dependencies. Includes writing dos/don'ts and how sections feed into AI-DLC stages.",
+      "tags": ["guide", "vision", "business-context", "writing-inputs"],
+      "complexity": "medium"
+    },
+    {
+      "id": "document:docs/writing-inputs/example-minimal-tech-env-brownfield.md",
+      "type": "document",
+      "name": "example-minimal-tech-env-brownfield.md",
+      "filePath": "docs/writing-inputs/example-minimal-tech-env-brownfield.md",
+      "summary": "Minimal brownfield technical environment example for a Returns and Refunds module on an existing OrderFlow platform. Shows existing stack (TypeScript, Express, PostgreSQL, ECS Fargate, Cognito), what to add, what must stay unchanged, and prohibited patterns.",
+      "tags": ["example", "brownfield", "technical-environment", "minimal"],
+      "complexity": "low"
+    },
+    {
+      "id": "document:docs/writing-inputs/example-minimal-tech-env-scientific-calculator-api.md",
+      "type": "document",
+      "name": "example-minimal-tech-env-scientific-calculator-api.md",
+      "filePath": "docs/writing-inputs/example-minimal-tech-env-scientific-calculator-api.md",
+      "summary": "Minimal greenfield technical environment example for CalcEngine. Specifies Python 3.12+, uv, FastAPI, AWS Lambda/API Gateway, DynamoDB, prohibited libraries, security basics, and example code patterns.",
+      "tags": ["example", "greenfield", "technical-environment", "minimal"],
+      "complexity": "low"
+    },
+    {
+      "id": "document:docs/writing-inputs/example-minimal-vision-brownfield.md",
+      "type": "document",
+      "name": "example-minimal-vision-brownfield.md",
+      "filePath": "docs/writing-inputs/example-minimal-vision-brownfield.md",
+      "summary": "Minimal brownfield vision example for a Returns and Refunds module. Shows current state description, what is being added, features in/out of scope, what must not change, and open questions.",
+      "tags": ["example", "brownfield", "vision", "minimal"],
+      "complexity": "low"
+    },
+    {
+      "id": "document:docs/writing-inputs/example-minimal-vision-scientific-calculator-api.md",
+      "type": "document",
+      "name": "example-minimal-vision-scientific-calculator-api.md",
+      "filePath": "docs/writing-inputs/example-minimal-vision-scientific-calculator-api.md",
+      "summary": "Minimal greenfield vision example for CalcEngine Scientific Calculator API. Shows executive summary, MVP features in scope (expression evaluation, arithmetic, trig, logs, statistics, constants, combinatorics, error handling, API key auth, docs portal), and features explicitly out of scope.",
+      "tags": ["example", "greenfield", "vision", "minimal"],
+      "complexity": "low"
+    },
+    {
+      "id": "document:docs/writing-inputs/example-tech-env-scientific-calculator-api.md",
+      "type": "document",
+      "name": "example-tech-env-scientific-calculator-api.md",
+      "filePath": "docs/writing-inputs/example-tech-env-scientific-calculator-api.md",
+      "summary": "Comprehensive greenfield technical environment example for CalcEngine. Full 1222-line document covering all sections: languages, frameworks, cloud services, architecture patterns, security (with compliance framework), testing standards, and extensive example code patterns.",
+      "tags": ["example", "greenfield", "technical-environment", "comprehensive"],
+      "complexity": "high"
+    },
+    {
+      "id": "document:docs/writing-inputs/example-vision-scientific-calculator-api.md",
+      "type": "document",
+      "name": "example-vision-scientific-calculator-api.md",
+      "filePath": "docs/writing-inputs/example-vision-scientific-calculator-api.md",
+      "summary": "Comprehensive greenfield vision example for CalcEngine. Full 366-line document covering executive summary, business context (problem statement, drivers, users, constraints, metrics), full scope vision (feature areas, integrations, user journeys), MVP scope, and risks/dependencies.",
+      "tags": ["example", "greenfield", "vision", "comprehensive"],
+      "complexity": "medium"
+    },
+    {
+      "id": "pipeline:.github/workflows/ci.yml",
+      "type": "pipeline",
+      "name": "CI",
+      "filePath": ".github/workflows/ci.yml",
+      "summary": "Continuous integration pipeline triggered on push to main, PRs to main, and workflow_dispatch. Runs markdownlint-cli2 on all .md files and checks that multiple-choice options have blank-line separators (issue #246). Uses concurrency with cancel-in-progress.",
+      "tags": ["ci", "linting", "markdown", "validation"],
+      "complexity": "low"
+    },
+    {
+      "id": "pipeline:.github/workflows/codebuild.yml",
+      "type": "pipeline",
+      "name": "CodeBuild",
+      "filePath": ".github/workflows/codebuild.yml",
+      "summary": "AWS CodeBuild CI pipeline. Triggered on push to main, tag push v*, PR to main (label-gated on 'rules' label, path-filtered on aidlc-rules/**), and workflow_dispatch. Requires 'codebuild' protected environment approval. Runs CodeBuild project (unit tests, evaluation, trend reports), downloads/caches artifacts from S3, uploads to GitHub Actions and GitHub Releases (on tag). Includes label-reminder and label-cleanup jobs for PR management.",
+      "tags": ["ci", "codebuild", "aws", "evaluation", "artifacts", "release"],
+      "complexity": "high"
+    },
+    {
+      "id": "pipeline:.github/workflows/codeql.yml",
+      "type": "pipeline",
+      "name": "CodeQL Advanced",
+      "filePath": ".github/workflows/codeql.yml",
+      "summary": "CodeQL code scanning for Actions and Python languages. Triggered on push to main, PRs to main, and weekly schedule (Thursdays 21:16 UTC). Uses matrix strategy for multi-language analysis with build-mode: none.",
+      "tags": ["security", "code-scanning", "codeql", "sast"],
+      "complexity": "medium"
+    },
+    {
+      "id": "pipeline:.github/workflows/docs.yml",
+      "type": "pipeline",
+      "name": "Deploy Documentation",
+      "filePath": ".github/workflows/docs.yml",
+      "summary": "Documentation build and deploy pipeline for the v2 branch. Triggered on push/PR to v2 and workflow_dispatch. Uses uv, Python 3.12, and Bun. Builds docs with Zensical, rewrites out-of-tree links to GitHub URLs, emits legacy redirect, and deploys to GitHub Pages (non-PR only).",
+      "tags": ["documentation", "deploy", "github-pages", "v2"],
+      "complexity": "medium"
+    },
+    {
+      "id": "pipeline:.github/workflows/pull-request-lint.yml",
+      "type": "pipeline",
+      "name": "Pull Request Validation",
+      "filePath": ".github/workflows/pull-request-lint.yml",
+      "summary": "PR validation gate triggered on pull_request_target to main and merge_group. Enforces conventional commit PR titles (via amannn/action-semantic-pull-request), contributor statement in PR body, merge-halt controls (HALT_MERGES variable), do-not-merge label check, and auto-labeling via actions/labeler. Uses pull_request_target safely (never checks out PR code).",
+      "tags": ["pr-validation", "linting", "conventional-commits", "labeling", "merge-gate"],
+      "complexity": "high"
+    },
+    {
+      "id": "pipeline:.github/workflows/release-pr.yml",
+      "type": "pipeline",
+      "name": "Release PR",
+      "filePath": ".github/workflows/release-pr.yml",
+      "summary": "First step in changelog-first release flow. Triggered by workflow_dispatch with optional version input. Generates CHANGELOG.md via git-cliff, writes version to aidlc-rules/VERSION, and opens a draft PR on release/vX.Y.Z branch with 'release' and 'rules' labels. Validates semver, checks tag doesn't exist.",
+      "tags": ["release", "changelog", "pr-creation", "git-cliff"],
+      "complexity": "medium"
+    },
+    {
+      "id": "pipeline:.github/workflows/release.yml",
+      "type": "pipeline",
+      "name": "Release",
+      "filePath": ".github/workflows/release.yml",
+      "summary": "Creates draft GitHub Release with aidlc-rules zip artifact. Triggered by workflow_dispatch (from tag-on-merge.yml) and push on v* tags (fallback). Zips aidlc-rules/ directory, creates draft release named 'AI-DLC Workflow vX.Y.Z'. Gracefully skips if not on a tag.",
+      "tags": ["release", "distribution", "github-release", "artifacts"],
+      "complexity": "low"
+    },
+    {
+      "id": "pipeline:.github/workflows/security-scanners.yml",
+      "type": "pipeline",
+      "name": "Security Scanners",
+      "filePath": ".github/workflows/security-scanners.yml",
+      "summary": "Six parallel security scanners: Gitleaks (secrets in git history), Semgrep (multi-language SAST), Grype (dependency CVEs/SCA), Bandit (Python SAST), Checkov (IaC/GitHub Actions), ClamAV (malware). Triggered on push to main, PRs to main, daily schedule (03:47 UTC), workflow_dispatch. Uses deferred-failure pattern. Uploads SARIF to Code Scanning.",
+      "tags": ["security", "scanning", "sast", "sca", "secrets", "malware"],
+      "complexity": "high"
+    },
+    {
+      "id": "pipeline:.github/workflows/tag-on-merge.yml",
+      "type": "pipeline",
+      "name": "Tag Release",
+      "filePath": ".github/workflows/tag-on-merge.yml",
+      "summary": "Automatically creates version tag when release PR is merged. Triggered on pull_request close. Extracts version from release/vX.Y.Z branch name, creates tag on merge commit SHA, then sequentially dispatches release.yml (watches to completion) and codebuild.yml. Works around GITHUB_TOKEN tag limitation using workflow_dispatch.",
+      "tags": ["release", "tagging", "automation", "workflow-dispatch"],
+      "complexity": "medium"
+    },
+    {
+      "id": "config:.github/CODEOWNERS",
+      "type": "config",
+      "name": "CODEOWNERS",
+      "filePath": ".github/CODEOWNERS",
+      "summary": "Code ownership rules. Default: aidlc-admins + aidlc-maintainers. .github/ exclusively aidlc-admins. aidlc-rules/ and assets/ include aidlc-writers. CHANGELOG.md, cliff.toml, LICENSE owned by aidlc-admins only.",
+      "tags": ["governance", "code-ownership", "review"],
+      "complexity": "low"
+    },
+    {
+      "id": "config:.github/dependabot.yml",
+      "type": "config",
+      "name": "dependabot.yml",
+      "filePath": ".github/dependabot.yml",
+      "summary": "Dependabot configuration for automated dependency updates. Covers 4 ecosystems: github-actions (SHA-pinned), uv (evaluator Python deps), pre-commit hooks, and Docker (sandbox Dockerfile). All weekly, grouped, with conventional commit prefixes.",
+      "tags": ["dependencies", "automation", "dependabot"],
+      "complexity": "low"
+    },
+    {
+      "id": "config:.github/labeler.yml",
+      "type": "config",
+      "name": "labeler.yml",
+      "filePath": ".github/labeler.yml",
+      "summary": "Auto-label configuration for actions/labeler. Maps file paths to labels: aidlc-rules/** → 'rules' (triggers CodeBuild), **/*.md excluding aidlc-rules → 'documentation', .github/** → 'github'.",
+      "tags": ["labeling", "automation", "pr-workflow"],
+      "complexity": "trivial"
+    },
+    {
+      "id": "document:.github/pull_request_template.md",
+      "type": "document",
+      "name": "pull_request_template.md",
+      "filePath": ".github/pull_request_template.md",
+      "summary": "PR template with sections for Summary, Changes, User experience, Checklist (contributing guidelines, self-review, tested, documented), Test Plan, and required Acknowledgment/contributor statement.",
+      "tags": ["template", "pr-workflow", "conventions"],
+      "complexity": "trivial"
+    },
+    {
+      "id": "document:.github/ISSUE_TEMPLATE/bug_report.yml",
+      "type": "document",
+      "name": "bug_report.yml",
+      "filePath": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "summary": "GitHub issue template for bug reports. Structured form with fields for description, steps to reproduce, expected/actual behavior, AI-DLC version, release/commit, phase, platform/IDE (multi-select), AI model, environment, and additional context.",
+      "tags": ["template", "issues", "bugs"],
+      "complexity": "low"
+    },
+    {
+      "id": "config:.github/ISSUE_TEMPLATE/config.yml",
+      "type": "config",
+      "name": "config.yml (issue templates)",
+      "filePath": ".github/ISSUE_TEMPLATE/config.yml",
+      "summary": "Enables blank issues alongside templates (blank_issues_enabled: true).",
+      "tags": ["config", "issues"],
+      "complexity": "trivial"
+    },
+    {
+      "id": "document:.github/ISSUE_TEMPLATE/documentation.yml",
+      "type": "document",
+      "name": "documentation.yml",
+      "filePath": ".github/ISSUE_TEMPLATE/documentation.yml",
+      "summary": "GitHub issue template for documentation problems. Fields for version, problem type (incorrect/unclear/missing/broken link/typo/other), location, description, and suggested fix.",
+      "tags": ["template", "issues", "documentation"],
+      "complexity": "low"
+    },
+    {
+      "id": "document:.github/ISSUE_TEMPLATE/feature_request.yml",
+      "type": "document",
+      "name": "feature_request.yml",
+      "filePath": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "summary": "GitHub issue template for feature requests. Fields for description, use case, version, area (inception/construction/operations/extension/platform/docs/other), and additional context.",
+      "tags": ["template", "issues", "features"],
+      "complexity": "low"
+    },
+    {
+      "id": "document:.github/ISSUE_TEMPLATE/rfc.yml",
+      "type": "document",
+      "name": "rfc.yml",
+      "filePath": ".github/ISSUE_TEMPLATE/rfc.yml",
+      "summary": "GitHub issue template for RFCs (Request for Comments). Fields for summary, motivation, detailed proposal, alternatives considered, drawbacks, and additional context.",
+      "tags": ["template", "issues", "rfc", "design"],
+      "complexity": "low"
+    },
+    {
+      "id": "config:.gitignore",
+      "type": "config",
+      "name": ".gitignore",
+      "filePath": ".gitignore",
+      "summary": "Git ignore rules. Excludes .DS_Store, .amazonq/, .claude/ (except settings.json), .codebuild/, .worktrees/, .vscode/, .env, buildspec.yml, codebuild_build.sh.",
+      "tags": ["git", "config"],
+      "complexity": "trivial"
+    },
+    {
+      "id": "config:.bandit",
+      "type": "config",
+      "name": ".bandit",
+      "filePath": ".bandit",
+      "summary": "Bandit Python SAST configuration. Excludes test directories (*/tests/*) from scanning. Scan targets passed via CLI -r flag.",
+      "tags": ["security", "python", "sast", "bandit"],
+      "complexity": "trivial"
+    },
+    {
+      "id": "config:.checkov.yaml",
+      "type": "config",
+      "name": ".checkov.yaml",
+      "filePath": ".checkov.yaml",
+      "summary": "Checkov IaC scanner configuration. Scans github_actions and dockerfile frameworks only. Skips CKV_GHA_7 (conflicts with inline buildspec-override in codebuild.yml). Documents inline suppression patterns.",
+      "tags": ["security", "iac", "checkov", "github-actions", "dockerfile"],
+      "complexity": "low"
+    },
+    {
+      "id": "config:.gitleaks.toml",
+      "type": "config",
+      "name": ".gitleaks.toml",
+      "filePath": ".gitleaks.toml",
+      "summary": "Gitleaks secret detection configuration. Extends default ruleset. Global allowlist for baseline file, uv.lock, test credential scrubber paths, and known test secrets (JWT, API key patterns).",
+      "tags": ["security", "secrets", "gitleaks"],
+      "complexity": "low"
+    },
+    {
+      "id": "config:.gitleaks-baseline.json",
+      "type": "config",
+      "name": ".gitleaks-baseline.json",
+      "filePath": ".gitleaks-baseline.json",
+      "summary": "Gitleaks baseline file containing pre-existing known findings (synthetic test credentials from test_credential_scrubber.py). Records JWT tokens, generic API keys, and other test fixtures so gitleaks only detects new secrets.",
+      "tags": ["security", "secrets", "baseline", "gitleaks"],
+      "complexity": "low"
+    },
+    {
+      "id": "config:.grype.yaml",
+      "type": "config",
+      "name": ".grype.yaml",
+      "filePath": ".grype.yaml",
+      "summary": "Grype dependency vulnerability scanner configuration. Fails on high/critical severity. Ignores 3 CVEs in 'mcp' package (transitive dev-only dep pinned by semgrep, server-transport issues not reachable).",
+      "tags": ["security", "dependencies", "sca", "grype"],
+      "complexity": "low"
+    },
+    {
+      "id": "config:.markdownlint-cli2.yaml",
+      "type": "config",
+      "name": ".markdownlint-cli2.yaml",
+      "filePath": ".markdownlint-cli2.yaml",
+      "summary": "Root markdownlint configuration. Disables MD013 (line length), MD033 (inline HTML), MD024 (duplicate headings), MD036 (emphasis as heading). Enforces MD060 (table alignment: aligned). Ignores node_modules, .claude/, evaluator test cases, and CHANGELOG.md.",
+      "tags": ["linting", "markdown", "style"],
+      "complexity": "low"
+    },
+    {
+      "id": "config:.pre-commit-config.yaml",
+      "type": "config",
+      "name": ".pre-commit-config.yaml",
+      "filePath": ".pre-commit-config.yaml",
+      "summary": "Pre-commit hook configuration. Single hook: markdownlint-cli2 v0.22.1 from DavidAnson/markdownlint-cli2 repository.",
+      "tags": ["git-hooks", "linting", "markdown"],
+      "complexity": "trivial"
+    },
+    {
+      "id": "config:.semgrepignore",
+      "type": "config",
+      "name": ".semgrepignore",
+      "filePath": ".semgrepignore",
+      "summary": "Semgrep path exclusions. Ignores uv.lock, evaluator test cases/golden files, .codebuild/ buildspecs, and .gitleaks-baseline.json (sensitive matched text).",
+      "tags": ["security", "sast", "semgrep"],
+      "complexity": "trivial"
+    },
+    {
+      "id": "config:cliff.toml",
+      "type": "config",
+      "name": "cliff.toml",
+      "filePath": "cliff.toml",
+      "summary": "git-cliff changelog generator configuration. Defines changelog header/body/footer templates, conventional commit parsers (feat→Features, fix→Bug Fixes, etc.), tag pattern v[0-9].*, oldest-first sort, and bump rules (features→minor, breaking→major). Filters 'docs: update changelog' commits.",
+      "tags": ["changelog", "git-cliff", "release", "conventional-commits"],
+      "complexity": "medium"
+    },
+    {
+      "id": "config:aidlc-rules/.markdownlint-cli2.yaml",
+      "type": "config",
+      "name": "aidlc-rules/.markdownlint-cli2.yaml",
+      "filePath": "aidlc-rules/.markdownlint-cli2.yaml",
+      "summary": "Markdownlint overrides for aidlc-rules/ directory (LLM prompt files). Temporarily disables many rules (organized by tiers of prompt impact) pending incremental remediation. Covers whitespace, formatting, blank lines, tables, structural, and content rules.",
+      "tags": ["linting", "markdown", "rules-content", "temporary-overrides"],
+      "complexity": "low"
+    },
+    {
+      "id": "config:aidlc-rules/VERSION",
+      "type": "config",
+      "name": "VERSION",
+      "filePath": "aidlc-rules/VERSION",
+      "summary": "Single-line version file containing '1.0.1'. Written by release-pr.yml workflow to ensure release PRs touch aidlc-rules/ path (triggering CodeBuild and auto-labeling).",
+      "tags": ["version", "release"],
+      "complexity": "trivial"
+    },
+    {
+      "id": "config:.claude/settings.json",
+      "type": "config",
+      "name": ".claude/settings.json",
+      "filePath": ".claude/settings.json",
+      "summary": "Shared Claude Code project settings. Contains JSON schema reference and attribution PR statement (contributor acknowledgment text for auto-generated PRs).",
+      "tags": ["claude-code", "config", "pr-attribution"],
+      "complexity": "trivial"
+    },
+    {
+      "id": "document:.kiro/steering/pr-conventions.md",
+      "type": "document",
+      "name": "pr-conventions.md",
+      "filePath": ".kiro/steering/pr-conventions.md",
+      "summary": "Kiro steering file for PR conventions. Instructs to use .github/pull_request_template.md structure and include the contributor statement (required by CI 'Require Contributor Statement' check).",
+      "tags": ["kiro", "steering", "pr-conventions"],
+      "complexity": "trivial"
+    },
+    {
+      "id": "service:scripts/aidlc-evaluator/docker/sandbox/Dockerfile",
+      "type": "service",
+      "name": "aidlc-sandbox Dockerfile",
+      "filePath": "scripts/aidlc-evaluator/docker/sandbox/Dockerfile",
+      "summary": "Multi-language sandbox Docker image for running AI-generated code in isolation. Based on python:3.14-slim. Installs Node.js 22, npm, uv (Python package manager), gcc, g++, make, git. Runs as non-root 'sandbox' user (UID 1000). Ephemeral test sandbox (no healthcheck needed).",
+      "tags": ["docker", "sandbox", "evaluator", "security", "isolation"],
+      "complexity": "medium"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/docker/sandbox/build.sh",
+      "type": "file",
+      "name": "build.sh",
+      "filePath": "scripts/aidlc-evaluator/docker/sandbox/build.sh",
+      "summary": "Shell script to build the aidlc-sandbox Docker image. Simple wrapper that runs 'docker build -t aidlc-sandbox:latest' from the script's directory.",
+      "tags": ["docker", "build", "evaluator"],
+      "complexity": "trivial"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:README.md",
+      "target": "document:CONTRIBUTING.md",
+      "type": "documents",
+      "label": "Links to contributing guidelines"
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:CODE_OF_CONDUCT.md",
+      "type": "documents",
+      "label": "Links to code of conduct"
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:LICENSE",
+      "type": "documents",
+      "label": "Links to license"
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/GENERATED_DOCS_REFERENCE.md",
+      "type": "documents",
+      "label": "Links to generated docs reference"
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/WORKING-WITH-AIDLC.md",
+      "type": "documents",
+      "label": "Links to working-with-aidlc guide"
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "document:CONTRIBUTING.md",
+      "type": "documents",
+      "label": "References contribution process"
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "document:docs/ADMINISTRATIVE_GUIDE.md",
+      "type": "documents",
+      "label": "References for CI/CD tasks"
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "document:docs/DEVELOPERS_GUIDE.md",
+      "type": "documents",
+      "label": "References for local builds and security"
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "document:docs/WORKING-WITH-AIDLC.md",
+      "type": "documents",
+      "label": "References for methodology tasks"
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "document:docs/GENERATED_DOCS_REFERENCE.md",
+      "type": "documents",
+      "label": "References generated docs"
+    },
+    {
+      "source": "document:docs/ADMINISTRATIVE_GUIDE.md",
+      "target": "document:docs/DEVELOPERS_GUIDE.md",
+      "type": "documents",
+      "label": "References developer guide for local builds and security scanner details"
+    },
+    {
+      "source": "document:docs/ADMINISTRATIVE_GUIDE.md",
+      "target": "document:CONTRIBUTING.md",
+      "type": "documents",
+      "label": "References contributing guidelines"
+    },
+    {
+      "source": "document:docs/ADMINISTRATIVE_GUIDE.md",
+      "target": "document:README.md",
+      "type": "documents",
+      "label": "References README for user-facing setup"
+    },
+    {
+      "source": "document:docs/ADMINISTRATIVE_GUIDE.md",
+      "target": "pipeline:.github/workflows/codebuild.yml",
+      "type": "documents",
+      "label": "Documents CodeBuild workflow in detail"
+    },
+    {
+      "source": "document:docs/ADMINISTRATIVE_GUIDE.md",
+      "target": "pipeline:.github/workflows/release-pr.yml",
+      "type": "documents",
+      "label": "Documents Release PR workflow"
+    },
+    {
+      "source": "document:docs/ADMINISTRATIVE_GUIDE.md",
+      "target": "pipeline:.github/workflows/release.yml",
+      "type": "documents",
+      "label": "Documents Release workflow"
+    },
+    {
+      "source": "document:docs/ADMINISTRATIVE_GUIDE.md",
+      "target": "pipeline:.github/workflows/tag-on-merge.yml",
+      "type": "documents",
+      "label": "Documents Tag on Merge workflow"
+    },
+    {
+      "source": "document:docs/ADMINISTRATIVE_GUIDE.md",
+      "target": "pipeline:.github/workflows/pull-request-lint.yml",
+      "type": "documents",
+      "label": "Documents PR Validation workflow"
+    },
+    {
+      "source": "document:docs/ADMINISTRATIVE_GUIDE.md",
+      "target": "pipeline:.github/workflows/security-scanners.yml",
+      "type": "documents",
+      "label": "Documents Security Scanners workflow"
+    },
+    {
+      "source": "document:docs/ADMINISTRATIVE_GUIDE.md",
+      "target": "config:.github/CODEOWNERS",
+      "type": "documents",
+      "label": "Documents code ownership rules"
+    },
+    {
+      "source": "document:docs/ADMINISTRATIVE_GUIDE.md",
+      "target": "config:cliff.toml",
+      "type": "documents",
+      "label": "Documents changelog configuration"
+    },
+    {
+      "source": "document:docs/DEVELOPERS_GUIDE.md",
+      "target": "pipeline:.github/workflows/security-scanners.yml",
+      "type": "documents",
+      "label": "References security scanners workflow"
+    },
+    {
+      "source": "document:docs/DEVELOPERS_GUIDE.md",
+      "target": "pipeline:.github/workflows/codebuild.yml",
+      "type": "documents",
+      "label": "References CodeBuild workflow for local testing"
+    },
+    {
+      "source": "document:docs/WORKING-WITH-AIDLC.md",
+      "target": "document:docs/writing-inputs/inputs-quickstart.md",
+      "type": "documents",
+      "label": "Links to writing inputs quickstart"
+    },
+    {
+      "source": "document:docs/writing-inputs/inputs-quickstart.md",
+      "target": "document:docs/writing-inputs/vision-document-guide.md",
+      "type": "documents",
+      "label": "Links to full vision guide"
+    },
+    {
+      "source": "document:docs/writing-inputs/inputs-quickstart.md",
+      "target": "document:docs/writing-inputs/technical-environment-guide.md",
+      "type": "documents",
+      "label": "Links to full tech env guide"
+    },
+    {
+      "source": "document:docs/writing-inputs/inputs-quickstart.md",
+      "target": "document:docs/writing-inputs/example-vision-scientific-calculator-api.md",
+      "type": "documents",
+      "label": "Links to full vision example"
+    },
+    {
+      "source": "document:docs/writing-inputs/inputs-quickstart.md",
+      "target": "document:docs/writing-inputs/example-tech-env-scientific-calculator-api.md",
+      "type": "documents",
+      "label": "Links to full tech env example"
+    },
+    {
+      "source": "document:docs/writing-inputs/inputs-quickstart.md",
+      "target": "document:docs/writing-inputs/example-minimal-vision-scientific-calculator-api.md",
+      "type": "documents",
+      "label": "Links to minimal vision example"
+    },
+    {
+      "source": "document:docs/writing-inputs/inputs-quickstart.md",
+      "target": "document:docs/writing-inputs/example-minimal-tech-env-scientific-calculator-api.md",
+      "type": "documents",
+      "label": "Links to minimal tech env example"
+    },
+    {
+      "source": "document:docs/writing-inputs/inputs-quickstart.md",
+      "target": "document:docs/writing-inputs/example-minimal-vision-brownfield.md",
+      "type": "documents",
+      "label": "Links to minimal brownfield vision example"
+    },
+    {
+      "source": "document:docs/writing-inputs/inputs-quickstart.md",
+      "target": "document:docs/writing-inputs/example-minimal-tech-env-brownfield.md",
+      "type": "documents",
+      "label": "Links to minimal brownfield tech env example"
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "document:README.md",
+      "type": "documents",
+      "label": "References README tenets section"
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "document:LICENSE",
+      "type": "documents",
+      "label": "References licensing"
+    },
+    {
+      "source": "pipeline:.github/workflows/tag-on-merge.yml",
+      "target": "pipeline:.github/workflows/release.yml",
+      "type": "triggers",
+      "label": "Dispatches release.yml via workflow_dispatch on tag"
+    },
+    {
+      "source": "pipeline:.github/workflows/tag-on-merge.yml",
+      "target": "pipeline:.github/workflows/codebuild.yml",
+      "type": "triggers",
+      "label": "Dispatches codebuild.yml via workflow_dispatch after release completes"
+    },
+    {
+      "source": "pipeline:.github/workflows/release-pr.yml",
+      "target": "pipeline:.github/workflows/tag-on-merge.yml",
+      "type": "triggers",
+      "label": "Creates release PR whose merge triggers tag-on-merge"
+    },
+    {
+      "source": "pipeline:.github/workflows/pull-request-lint.yml",
+      "target": "config:.github/labeler.yml",
+      "type": "depends_on",
+      "label": "auto-label job uses labeler.yml rules"
+    },
+    {
+      "source": "config:.github/labeler.yml",
+      "target": "pipeline:.github/workflows/codebuild.yml",
+      "type": "configures",
+      "label": "rules label triggers CodeBuild pipeline on PRs"
+    },
+    {
+      "source": "config:.bandit",
+      "target": "pipeline:.github/workflows/security-scanners.yml",
+      "type": "configures",
+      "label": "Configures Bandit scanner job"
+    },
+    {
+      "source": "config:.checkov.yaml",
+      "target": "pipeline:.github/workflows/security-scanners.yml",
+      "type": "configures",
+      "label": "Configures Checkov scanner job"
+    },
+    {
+      "source": "config:.gitleaks.toml",
+      "target": "pipeline:.github/workflows/security-scanners.yml",
+      "type": "configures",
+      "label": "Configures Gitleaks scanner job"
+    },
+    {
+      "source": "config:.gitleaks-baseline.json",
+      "target": "pipeline:.github/workflows/security-scanners.yml",
+      "type": "configures",
+      "label": "Provides baseline for Gitleaks scanner"
+    },
+    {
+      "source": "config:.grype.yaml",
+      "target": "pipeline:.github/workflows/security-scanners.yml",
+      "type": "configures",
+      "label": "Configures Grype scanner job"
+    },
+    {
+      "source": "config:.semgrepignore",
+      "target": "pipeline:.github/workflows/security-scanners.yml",
+      "type": "configures",
+      "label": "Configures Semgrep path exclusions"
+    },
+    {
+      "source": "config:.markdownlint-cli2.yaml",
+      "target": "pipeline:.github/workflows/ci.yml",
+      "type": "configures",
+      "label": "Configures markdownlint in CI pipeline"
+    },
+    {
+      "source": "config:.pre-commit-config.yaml",
+      "target": "config:.markdownlint-cli2.yaml",
+      "type": "depends_on",
+      "label": "Pre-commit hook runs markdownlint using this config"
+    },
+    {
+      "source": "config:cliff.toml",
+      "target": "pipeline:.github/workflows/release-pr.yml",
+      "type": "configures",
+      "label": "Configures git-cliff changelog generation"
+    },
+    {
+      "source": "config:cliff.toml",
+      "target": "document:CHANGELOG.md",
+      "type": "configures",
+      "label": "Controls CHANGELOG.md generation format"
+    },
+    {
+      "source": "config:.github/dependabot.yml",
+      "target": "service:scripts/aidlc-evaluator/docker/sandbox/Dockerfile",
+      "type": "configures",
+      "label": "Manages Docker base image updates for sandbox"
+    },
+    {
+      "source": "config:.github/dependabot.yml",
+      "target": "config:.pre-commit-config.yaml",
+      "type": "configures",
+      "label": "Manages pre-commit hook version updates"
+    },
+    {
+      "source": "config:aidlc-rules/VERSION",
+      "target": "pipeline:.github/workflows/release-pr.yml",
+      "type": "depends_on",
+      "label": "Written by release-pr workflow to trigger path filters"
+    },
+    {
+      "source": "config:aidlc-rules/.markdownlint-cli2.yaml",
+      "target": "pipeline:.github/workflows/ci.yml",
+      "type": "configures",
+      "label": "Overrides markdownlint rules for aidlc-rules/ directory"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/docker/sandbox/build.sh",
+      "target": "service:scripts/aidlc-evaluator/docker/sandbox/Dockerfile",
+      "type": "depends_on",
+      "label": "Build script builds the Dockerfile"
+    },
+    {
+      "source": "pipeline:.github/workflows/codebuild.yml",
+      "target": "service:scripts/aidlc-evaluator/docker/sandbox/Dockerfile",
+      "type": "depends_on",
+      "label": "CodeBuild buildspec runs build.sh to build sandbox image"
+    },
+    {
+      "source": "document:.kiro/steering/pr-conventions.md",
+      "target": "document:.github/pull_request_template.md",
+      "type": "documents",
+      "label": "References PR template structure"
+    },
+    {
+      "source": "config:.claude/settings.json",
+      "target": "document:.github/pull_request_template.md",
+      "type": "related",
+      "label": "Contains same contributor statement as PR template"
+    },
+    {
+      "source": "document:docs/writing-inputs/vision-document-guide.md",
+      "target": "document:docs/writing-inputs/example-vision-scientific-calculator-api.md",
+      "type": "related",
+      "label": "Full example implementing this guide"
+    },
+    {
+      "source": "document:docs/writing-inputs/technical-environment-guide.md",
+      "target": "document:docs/writing-inputs/example-tech-env-scientific-calculator-api.md",
+      "type": "related",
+      "label": "Full example implementing this guide"
+    },
+    {
+      "source": "document:docs/writing-inputs/example-minimal-vision-brownfield.md",
+      "target": "document:docs/writing-inputs/example-minimal-tech-env-brownfield.md",
+      "type": "related",
+      "label": "Companion documents for same brownfield project"
+    },
+    {
+      "source": "document:docs/writing-inputs/example-minimal-vision-scientific-calculator-api.md",
+      "target": "document:docs/writing-inputs/example-minimal-tech-env-scientific-calculator-api.md",
+      "type": "related",
+      "label": "Companion documents for same greenfield project"
+    },
+    {
+      "source": "document:docs/writing-inputs/example-vision-scientific-calculator-api.md",
+      "target": "document:docs/writing-inputs/example-tech-env-scientific-calculator-api.md",
+      "type": "related",
+      "label": "Companion documents for same greenfield project"
+    },
+    {
+      "source": "pipeline:.github/workflows/security-scanners.yml",
+      "target": "pipeline:.github/workflows/codeql.yml",
+      "type": "related",
+      "label": "Both perform security analysis (different tools)"
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "pipeline:.github/workflows/pull-request-lint.yml",
+      "type": "related",
+      "label": "Both validate PRs (different aspects: content vs metadata)"
+    },
+    {
+      "source": "config:.github/CODEOWNERS",
+      "target": "pipeline:.github/workflows/pull-request-lint.yml",
+      "type": "related",
+      "label": "Both enforce review governance"
+    },
+    {
+      "source": "document:.github/ISSUE_TEMPLATE/bug_report.yml",
+      "target": "document:.github/ISSUE_TEMPLATE/feature_request.yml",
+      "type": "related",
+      "label": "Issue templates in same collection"
+    },
+    {
+      "source": "document:.github/ISSUE_TEMPLATE/feature_request.yml",
+      "target": "document:.github/ISSUE_TEMPLATE/rfc.yml",
+      "type": "related",
+      "label": "Feature request references RFC for larger proposals"
+    },
+    {
+      "source": "document:.github/ISSUE_TEMPLATE/documentation.yml",
+      "target": "document:.github/ISSUE_TEMPLATE/bug_report.yml",
+      "type": "related",
+      "label": "Issue templates in same collection"
+    },
+    {
+      "source": "config:.gitleaks.toml",
+      "target": "config:.gitleaks-baseline.json",
+      "type": "depends_on",
+      "label": "Gitleaks config references baseline file"
+    },
+    {
+      "source": "pipeline:.github/workflows/release.yml",
+      "target": "config:aidlc-rules/VERSION",
+      "type": "depends_on",
+      "label": "Release zips aidlc-rules/ which contains VERSION"
+    }
+  ]
+}

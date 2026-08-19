@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "description": "Knowledge base manifest — defines which steering files each agent receives",
+  "lastUpdated": "2026-08-18T03:30:00Z",
+  "agents": {
+    "coding": {
+      "description": "Code quality, architecture compliance, and pattern review",
+      "steeringFiles": [
+        "shared/org-coding-standards.md",
+        "shared/severity-rubric.md",
+        "coding/anti-patterns.md",
+        "coding/architecture-patterns.md"
+      ]
+    },
+    "testing": {
+      "description": "Test coverage validation, missing edge cases, flaky pattern detection",
+      "steeringFiles": [
+        "shared/org-coding-standards.md",
+        "shared/severity-rubric.md",
+        "testing/testing-standards.md"
+      ]
+    },
+    "security": {
+      "description": "OWASP Top 10, secrets detection, SAST, dependency CVEs",
+      "steeringFiles": [
+        "shared/severity-rubric.md",
+        "security/security-policy.md"
+      ]
+    },
+    "documentation": {
+      "description": "Documentation completeness, standards compliance, template validation",
+      "steeringFiles": [
+        "shared/org-coding-standards.md",
+        "shared/severity-rubric.md",
+        "documentation/documentation-standards.md"
+      ]
+    }
+  },
+  "uploadInstructions": {
+    "bucket": "delivery-stack-knowledge-{ACCOUNT_ID}",
+    "command": "aws s3 sync ./knowledge-bases/ s3://delivery-stack-knowledge-{ACCOUNT_ID}/ --delete",
+    "notes": [
+      "Replace {ACCOUNT_ID} with your AWS account ID",
+      "Run from the autonomous-delivery-stack/ directory",
+      "Use the kb-admin IAM role for uploads",
+      "Agents pull latest on every CI run — changes take effect on next MR pipeline"
+    ]
+  }
+}

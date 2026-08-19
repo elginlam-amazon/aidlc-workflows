@@ -1,0 +1,136 @@
+[
+  {
+    "order": 1,
+    "title": "Project Overview",
+    "description": "Start with the README to understand AI-DLC's purpose: a structured methodology for guiding AI coding agents through software development workflows. The AGENTS.md provides a developer-oriented summary of the repository structure.",
+    "nodeIds": [
+      "document:README.md",
+      "document:AGENTS.md"
+    ]
+  },
+  {
+    "order": 2,
+    "title": "Core Workflow Definition",
+    "description": "The core-workflow.md is the heart of AI-DLC. It defines the three-phase adaptive workflow (Inception \u2192 Construction \u2192 Operations) that AI agents follow. The VERSION file tracks the rules release version.",
+    "nodeIds": [
+      "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "config:aidlc-rules/VERSION"
+    ]
+  },
+  {
+    "order": 3,
+    "title": "Inception Phase Rules",
+    "description": "The inception phase determines WHAT to build and WHY. It starts with requirements analysis, creates user stories, designs application architecture, generates units of work, and plans the workflow execution.",
+    "nodeIds": [
+      "document:aidlc-rules/aws-aidlc-rule-details/inception/requirements-analysis.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/inception/user-stories.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/inception/application-design.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/inception/workflow-planning.md"
+    ]
+  },
+  {
+    "order": 4,
+    "title": "Construction Phase Rules",
+    "description": "The construction phase determines HOW to build it. It covers functional design, code generation, build and test strategies, infrastructure design, and non-functional requirements.",
+    "nodeIds": [
+      "document:aidlc-rules/aws-aidlc-rule-details/construction/functional-design.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/construction/code-generation.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/construction/build-and-test.md"
+    ]
+  },
+  {
+    "order": 5,
+    "title": "Common Rules & Quality Guardrails",
+    "description": "Shared rules that apply across all phases: error handling for graceful failures, question format guides for structured interaction, content validation to prevent hallucinations, and overconfidence prevention.",
+    "nodeIds": [
+      "document:aidlc-rules/aws-aidlc-rule-details/common/error-handling.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/common/question-format-guide.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/common/content-validation.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/common/overconfidence-prevention.md"
+    ]
+  },
+  {
+    "order": 6,
+    "title": "Extension System",
+    "description": "Extensions layer additional rules on top of the core workflow. Each extension has a rules file and an opt-in file. The three built-in extensions cover security, resiliency, and property-based testing.",
+    "nodeIds": [
+      "document:aidlc-rules/aws-aidlc-rule-details/extensions/security/baseline/security-baseline.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/extensions/resiliency/baseline/resiliency-baseline.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/extensions/testing/property-based/property-based-testing.md"
+    ]
+  },
+  {
+    "order": 7,
+    "title": "Evaluator Framework Entry Point",
+    "description": "The evaluator validates changes to AI-DLC workflows. run.py dispatches to 9 evaluation modes. The architecture doc explains the modular package-based design using uv workspaces.",
+    "nodeIds": [
+      "file:scripts/aidlc-evaluator/run.py",
+      "document:scripts/aidlc-evaluator/ARCHITECTURE.md",
+      "config:scripts/aidlc-evaluator/pyproject.toml"
+    ]
+  },
+  {
+    "order": 8,
+    "title": "Evaluator Execution Engine",
+    "description": "The execution package drives AI-DLC workflows using AWS Bedrock agents. The runner orchestrates workflow execution, the executor agent drives the AIDLC process, and the simulator agent answers requirements questions.",
+    "nodeIds": [
+      "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py",
+      "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/executor.py",
+      "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/simulator.py",
+      "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py"
+    ]
+  },
+  {
+    "order": 9,
+    "title": "Evaluator Scoring Pipeline",
+    "description": "Quality is evaluated through two lenses: qualitative scoring (LLM-based semantic assessment comparing outputs against golden references) and quantitative scoring (static analysis via external tools like ruff and bandit).",
+    "nodeIds": [
+      "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py",
+      "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py",
+      "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/scanner.py"
+    ]
+  },
+  {
+    "order": 10,
+    "title": "Evaluator Reporting & Trends",
+    "description": "Results are collected and rendered into HTML and Markdown reports. The trend reports package tracks quality metrics across AIDLC rules releases and includes a CI regression gate.",
+    "nodeIds": [
+      "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/collector.py",
+      "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/render_html.py",
+      "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/collector.py",
+      "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/gate.py"
+    ]
+  },
+  {
+    "order": 11,
+    "title": "IDE & CLI Harnesses",
+    "description": "The harnesses use an adapter pattern to drive evaluations through real AI coding tools. IDE adapters control Cursor, Cline, Kiro, and Copilot via automation. CLI adapters drive Claude Code and Kiro CLI.",
+    "nodeIds": [
+      "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapter.py",
+      "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/orchestrator.py",
+      "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapter.py",
+      "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/orchestrator.py"
+    ]
+  },
+  {
+    "order": 12,
+    "title": "CI/CD Pipeline",
+    "description": "The release pipeline flows through: pull-request-lint \u2192 ci \u2192 security-scanners \u2192 (merge) \u2192 tag-on-merge \u2192 release + codebuild. Security scanners run 6 tools (Bandit, Semgrep, Grype, Gitleaks, Checkov, ClamAV).",
+    "nodeIds": [
+      "pipeline:.github/workflows/ci.yml",
+      "pipeline:.github/workflows/security-scanners.yml",
+      "pipeline:.github/workflows/release.yml",
+      "pipeline:.github/workflows/codebuild.yml"
+    ]
+  },
+  {
+    "order": 13,
+    "title": "Contributing & Working with AI-DLC",
+    "description": "The contributing guide explains the PR process and conventional commits. The working-with-AIDLC guide teaches users interaction patterns and prompt strategies for getting the best results.",
+    "nodeIds": [
+      "document:CONTRIBUTING.md",
+      "document:docs/WORKING-WITH-AIDLC.md",
+      "document:docs/ADMINISTRATIVE_GUIDE.md"
+    ]
+  }
+]

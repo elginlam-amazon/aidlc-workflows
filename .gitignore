@@ -8,3 +8,6 @@
 .env
 buildspec.yml
 codebuild_build.sh
+node_modules
+dist
+cdk.out

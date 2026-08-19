@@ -1,0 +1,328 @@
+[
+  {
+    "id": "layer:core-workflow",
+    "name": "Core Workflow",
+    "description": "The main AI-DLC workflow definition and entry point rules that orchestrate the three-phase development methodology",
+    "nodeIds": [
+      "document:aidlc-rules/aws-aidlc-rules/core-workflow.md",
+      "config:aidlc-rules/.markdownlint-cli2.yaml",
+      "config:aidlc-rules/VERSION"
+    ]
+  },
+  {
+    "id": "layer:rules-common",
+    "name": "Common Rules",
+    "description": "Shared guidance applicable across all workflow phases including error handling, terminology, question formatting, and content validation",
+    "nodeIds": [
+      "document:aidlc-rules/aws-aidlc-rule-details/common/process-overview.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/common/question-format-guide.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/common/error-handling.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/common/workflow-changes.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/common/terminology.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/common/ascii-diagram-standards.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/common/content-validation.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/common/depth-levels.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/common/overconfidence-prevention.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/common/session-continuity.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/common/welcome-message.md"
+    ]
+  },
+  {
+    "id": "layer:rules-inception",
+    "name": "Inception Phase Rules",
+    "description": "Rules governing the inception phase: requirements analysis, application design, user stories, workflow planning, and workspace detection",
+    "nodeIds": [
+      "document:aidlc-rules/aws-aidlc-rule-details/inception/application-design.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/inception/requirements-analysis.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/inception/reverse-engineering.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/inception/units-generation.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/inception/user-stories.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/inception/workflow-planning.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/inception/workspace-detection.md"
+    ]
+  },
+  {
+    "id": "layer:rules-construction",
+    "name": "Construction Phase Rules",
+    "description": "Rules governing the construction phase: functional design, code generation, build and test, infrastructure design, and NFR requirements",
+    "nodeIds": [
+      "document:aidlc-rules/aws-aidlc-rule-details/construction/build-and-test.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/construction/code-generation.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/construction/functional-design.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/construction/infrastructure-design.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/construction/nfr-design.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/construction/nfr-requirements.md"
+    ]
+  },
+  {
+    "id": "layer:rules-extensions",
+    "name": "Extension Rules",
+    "description": "Optional opt-in extension rules for security baseline, resiliency baseline, and property-based testing that layer on top of core workflow",
+    "nodeIds": [
+      "document:aidlc-rules/aws-aidlc-rule-details/extensions/resiliency/baseline/resiliency-baseline.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/extensions/resiliency/baseline/resiliency-baseline.opt-in.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/extensions/security/baseline/security-baseline.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/extensions/security/baseline/security-baseline.opt-in.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/extensions/testing/property-based/property-based-testing.md",
+      "document:aidlc-rules/aws-aidlc-rule-details/extensions/testing/property-based/property-based-testing.opt-in.md"
+    ]
+  },
+  {
+    "id": "layer:rules-operations",
+    "name": "Operations Phase Rules",
+    "description": "Rules for the operations phase covering deployment and monitoring (future)",
+    "nodeIds": [
+      "document:aidlc-rules/aws-aidlc-rule-details/operations/operations.md"
+    ]
+  },
+  {
+    "id": "layer:documentation",
+    "name": "Documentation",
+    "description": "Project documentation including README, contributing guides, developer guides, administrative guides, user guides, and writing input examples",
+    "nodeIds": [
+      "document:docs/ADMINISTRATIVE_GUIDE.md",
+      "document:docs/DEVELOPERS_GUIDE.md",
+      "document:docs/GENERATED_DOCS_REFERENCE.md",
+      "document:docs/WORKING-WITH-AIDLC.md",
+      "document:docs/writing-inputs/inputs-quickstart.md",
+      "document:docs/writing-inputs/technical-environment-guide.md",
+      "document:docs/writing-inputs/vision-document-guide.md",
+      "document:docs/writing-inputs/example-minimal-tech-env-brownfield.md",
+      "document:docs/writing-inputs/example-minimal-tech-env-scientific-calculator-api.md",
+      "document:docs/writing-inputs/example-minimal-vision-brownfield.md",
+      "document:docs/writing-inputs/example-minimal-vision-scientific-calculator-api.md",
+      "document:docs/writing-inputs/example-tech-env-scientific-calculator-api.md",
+      "document:docs/writing-inputs/example-vision-scientific-calculator-api.md",
+      "document:README.md",
+      "document:AGENTS.md",
+      "document:CONTRIBUTING.md",
+      "document:CODE_OF_CONDUCT.md",
+      "document:LICENSE",
+      "document:CHANGELOG.md",
+      "config:cliff.toml"
+    ]
+  },
+  {
+    "id": "layer:ci-cd",
+    "name": "CI/CD & GitHub Configuration",
+    "description": "GitHub Actions workflows for CI, releases, security scanning, CodeBuild, and repository configuration (CODEOWNERS, dependabot, issue templates)",
+    "nodeIds": [
+      "pipeline:.github/workflows/ci.yml",
+      "pipeline:.github/workflows/codebuild.yml",
+      "pipeline:.github/workflows/codeql.yml",
+      "pipeline:.github/workflows/docs.yml",
+      "pipeline:.github/workflows/pull-request-lint.yml",
+      "pipeline:.github/workflows/release-pr.yml",
+      "pipeline:.github/workflows/release.yml",
+      "pipeline:.github/workflows/security-scanners.yml",
+      "pipeline:.github/workflows/tag-on-merge.yml",
+      "config:.github/CODEOWNERS",
+      "config:.github/dependabot.yml",
+      "config:.github/labeler.yml",
+      "document:.github/pull_request_template.md",
+      "document:.github/ISSUE_TEMPLATE/bug_report.yml",
+      "config:.github/ISSUE_TEMPLATE/config.yml",
+      "document:.github/ISSUE_TEMPLATE/documentation.yml",
+      "document:.github/ISSUE_TEMPLATE/feature_request.yml",
+      "document:.github/ISSUE_TEMPLATE/rfc.yml"
+    ]
+  },
+  {
+    "id": "layer:project-config",
+    "name": "Project Configuration",
+    "description": "Root-level tool configuration files for security scanners (Bandit, Gitleaks, Grype, Checkov, Semgrep), linters (markdownlint), and pre-commit hooks",
+    "nodeIds": [
+      "config:.gitignore",
+      "config:.bandit",
+      "config:.checkov.yaml",
+      "config:.gitleaks.toml",
+      "config:.gitleaks-baseline.json",
+      "config:.grype.yaml",
+      "config:.markdownlint-cli2.yaml",
+      "config:.pre-commit-config.yaml",
+      "config:.semgrepignore",
+      "config:.claude/settings.json",
+      "document:.kiro/steering/pr-conventions.md"
+    ]
+  },
+  {
+    "id": "layer:evaluator-orchestration",
+    "name": "Evaluator Orchestration",
+    "description": "Top-level evaluator framework entry points, runner scripts, configuration profiles (model configs), and evaluator documentation",
+    "nodeIds": [
+      "config:scripts/aidlc-evaluator/pyproject.toml",
+      "file:scripts/aidlc-evaluator/run.py",
+      "document:scripts/aidlc-evaluator/README.md",
+      "document:scripts/aidlc-evaluator/ARCHITECTURE.md",
+      "document:scripts/aidlc-evaluator/CONTRIBUTING.md",
+      "document:scripts/aidlc-evaluator/FAQ.md",
+      "file:scripts/aidlc-evaluator/scripts/run_evaluation.py",
+      "file:scripts/aidlc-evaluator/scripts/run_batch_evaluation.py",
+      "file:scripts/aidlc-evaluator/scripts/run_cli_evaluation.py",
+      "file:scripts/aidlc-evaluator/scripts/run_comparison_report.py",
+      "file:scripts/aidlc-evaluator/scripts/run_extension_test.py",
+      "file:scripts/aidlc-evaluator/scripts/run_ide_evaluation.py",
+      "file:scripts/aidlc-evaluator/scripts/run_trend_report.py",
+      "file:scripts/aidlc-evaluator/scripts/regenerate_extension_report.py",
+      "file:scripts/aidlc-evaluator/scripts/regenerate_single_report.py",
+      "config:scripts/aidlc-evaluator/config/default.yaml",
+      "document:scripts/aidlc-evaluator/docs/extension-hook-testing.md",
+      "document:scripts/aidlc-evaluator/docs/file-structure.md",
+      "document:scripts/aidlc-evaluator/docs/ide-harness-design.md"
+    ]
+  },
+  {
+    "id": "layer:evaluator-execution",
+    "name": "Evaluator Execution Engine",
+    "description": "Core execution package: drives AI-DLC workflows via Bedrock agents (executor + simulator), collects metrics, handles post-run analysis",
+    "nodeIds": [
+      "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/__init__.py",
+      "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/cli.py",
+      "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py",
+      "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py",
+      "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/metrics.py",
+      "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/post_run.py",
+      "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/progress.py",
+      "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/executor.py",
+      "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/simulator.py",
+      "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/file_ops.py",
+      "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/rule_loader.py",
+      "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/run_command.py",
+      "class:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py:RunnerConfig",
+      "class:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py:AidlcConfig",
+      "class:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py:ExecutionConfig",
+      "class:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/metrics.py:MetricsCollector",
+      "class:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/progress.py:AgentProgressHandler",
+      "class:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/progress.py:SwarmProgressHook",
+      "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py:run",
+      "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py:create_run_folder",
+      "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py:setup_rules",
+      "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/executor.py:create_executor",
+      "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/simulator.py:create_simulator",
+      "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/file_ops.py:make_file_tools",
+      "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/rule_loader.py:make_rule_loader",
+      "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/run_command.py:make_run_command",
+      "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/post_run.py:run_post_evaluation"
+    ]
+  },
+  {
+    "id": "layer:evaluator-scoring",
+    "name": "Evaluator Scoring",
+    "description": "Qualitative (LLM-based semantic scoring) and quantitative (static analysis via ruff, bandit, eslint) evaluation packages",
+    "nodeIds": [
+      "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/__init__.py",
+      "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py",
+      "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/comparator.py",
+      "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/document.py",
+      "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/models.py",
+      "class:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py:HeuristicScorer",
+      "class:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py:LlmScorer",
+      "class:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/models.py:DocumentScore",
+      "class:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/models.py:ComparisonResult",
+      "function:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/comparator.py:compare_runs",
+      "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/__init__.py",
+      "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py",
+      "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/scanner.py",
+      "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/models.py",
+      "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py:run_ruff",
+      "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py:run_bandit",
+      "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py:run_semgrep",
+      "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py:run_cpd",
+      "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/scanner.py:scan_workspace",
+      "class:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/models.py:QualityReport"
+    ]
+  },
+  {
+    "id": "layer:evaluator-reporting",
+    "name": "Evaluator Reporting",
+    "description": "Report generation (HTML, Markdown) with baseline comparison, and trend reports tracking quality across AIDLC rules releases",
+    "nodeIds": [
+      "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/__init__.py",
+      "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/collector.py",
+      "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/baseline.py",
+      "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/render_html.py",
+      "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/render_md.py",
+      "function:scripts/aidlc-evaluator/packages/reporting/src/reporting/collector.py:collect",
+      "class:scripts/aidlc-evaluator/packages/reporting/src/reporting/collector.py:ReportData",
+      "class:scripts/aidlc-evaluator/packages/reporting/src/reporting/baseline.py:BaselineMetrics",
+      "function:scripts/aidlc-evaluator/packages/reporting/src/reporting/baseline.py:extract_baseline",
+      "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/__init__.py",
+      "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/collector.py",
+      "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/fetcher.py",
+      "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/gate.py",
+      "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/models.py",
+      "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/render_html.py",
+      "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/render_md.py",
+      "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/render_yaml.py",
+      "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/sparkline.py",
+      "function:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/collector.py:collect_trend_data",
+      "function:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/gate.py:check_regressions"
+    ]
+  },
+  {
+    "id": "layer:evaluator-harnesses",
+    "name": "Evaluator IDE & CLI Harnesses",
+    "description": "Adapter-pattern harnesses for driving evaluations through IDE plugins (Cursor, Cline, Kiro, Copilot, Windsurf) and CLI tools (Claude Code, Kiro CLI)",
+    "nodeIds": [
+      "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/__init__.py",
+      "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapter.py",
+      "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/orchestrator.py",
+      "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/normalizer.py",
+      "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/prompt_template.py",
+      "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/registry.py",
+      "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/kiro.py",
+      "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/cursor.py",
+      "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/cline.py",
+      "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/copilot.py",
+      "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/windsurf.py",
+      "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/antigravity.py",
+      "class:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapter.py:IDEAdapter",
+      "class:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/kiro.py:KiroAdapter",
+      "function:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/orchestrator.py:run_ide_evaluation",
+      "function:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/normalizer.py:normalize_output",
+      "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/__init__.py",
+      "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapter.py",
+      "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/orchestrator.py",
+      "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/normalizer.py",
+      "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/prompt_template.py",
+      "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/registry.py",
+      "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapters/claude_code.py",
+      "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapters/kiro_cli.py",
+      "class:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapter.py:CLIAdapter",
+      "class:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapters/kiro_cli.py:KiroCLIAdapter",
+      "function:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/orchestrator.py:run_cli_evaluation"
+    ]
+  },
+  {
+    "id": "layer:evaluator-support",
+    "name": "Evaluator Support Libraries",
+    "description": "Shared utilities (I/O, credential scrubbing, sandboxing, scenario loading), contract testing framework, and non-functional requirements evaluation",
+    "nodeIds": [
+      "file:scripts/aidlc-evaluator/packages/shared/src/shared/__init__.py",
+      "file:scripts/aidlc-evaluator/packages/shared/src/shared/credential_scrubber.py",
+      "file:scripts/aidlc-evaluator/packages/shared/src/shared/io.py",
+      "file:scripts/aidlc-evaluator/packages/shared/src/shared/sandbox.py",
+      "file:scripts/aidlc-evaluator/packages/shared/src/shared/scenario.py",
+      "class:scripts/aidlc-evaluator/packages/shared/src/shared/scenario.py:Scenario",
+      "function:scripts/aidlc-evaluator/packages/shared/src/shared/scenario.py:resolve_scenario",
+      "function:scripts/aidlc-evaluator/packages/shared/src/shared/io.py:atomic_yaml_dump",
+      "function:scripts/aidlc-evaluator/packages/shared/src/shared/credential_scrubber.py:scrub_credentials",
+      "file:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/__init__.py",
+      "file:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/runner.py",
+      "file:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/server.py",
+      "file:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/spec.py",
+      "class:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/runner.py:ContractTestResults",
+      "class:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/server.py:ServerProcess",
+      "function:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/runner.py:run_contract_tests"
+    ]
+  },
+  {
+    "id": "layer:evaluator-test-cases",
+    "name": "Evaluator Test Cases & Infrastructure",
+    "description": "Golden test cases (sci-calc, todo-app, all-stages) with expected outputs, and Docker sandbox infrastructure for isolated evaluation",
+    "nodeIds": [
+      "service:scripts/aidlc-evaluator/docker/sandbox/Dockerfile",
+      "file:scripts/aidlc-evaluator/docker/sandbox/build.sh"
+    ]
+  }
+]

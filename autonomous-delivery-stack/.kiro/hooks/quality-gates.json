@@ -1,0 +1,62 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Security scan on save",
+      "description": "Runs lightweight security checks when files are saved. Node.js so it behaves identically on macOS, Linux, and Windows.",
+      "trigger": "PostFileSave",
+      "matcher": "\\.(py|js|ts|java|go|rb)$",
+      "action": {
+        "type": "command",
+        "command": "node autonomous-delivery-stack/scripts/hooks/security-scan.js"
+      },
+      "timeout": 30,
+      "enabled": true
+    },
+    {
+      "name": "Block unsafe tool usage",
+      "description": "Prevents agents from executing destructive commands or writing to credential files without review.",
+      "trigger": "PreToolUse",
+      "matcher": "^(execute_bash|executeBash|shell|bash|fs_write|fsWrite|write|str_replace|strReplace|fs_append|fsAppend|delete_file|deleteFile)$",
+      "action": {
+        "type": "command",
+        "command": "node autonomous-delivery-stack/scripts/hooks/validate-tool-use.js"
+      },
+      "timeout": 10,
+      "enabled": true
+    },
+    {
+      "name": "Standards compliance check",
+      "description": "Validates code against org standards before the agent finishes its turn.",
+      "trigger": "Stop",
+      "action": {
+        "type": "agent",
+        "prompt": "Before finishing, verify that all changes comply with the organization standards in .kiro/steering/. Check for: security policy violations, missing documentation, test coverage gaps. If any issues are found, list them and suggest fixes."
+      },
+      "enabled": true
+    },
+    {
+      "name": "Sync knowledge base on session start",
+      "description": "Downloads latest org standards from S3 when a new session begins. No-ops cleanly when KNOWLEDGE_S3_BUCKET is unset or the AWS CLI is absent.",
+      "trigger": "SessionStart",
+      "action": {
+        "type": "command",
+        "command": "node autonomous-delivery-stack/scripts/hooks/sync-knowledge-base.js"
+      },
+      "timeout": 60,
+      "enabled": true
+    },
+    {
+      "name": "Validate commit message format",
+      "description": "Ensures commit messages follow conventional commits before the agent runs git commit.",
+      "trigger": "PreToolUse",
+      "matcher": "^(execute_bash|executeBash|shell|bash)$",
+      "action": {
+        "type": "command",
+        "command": "node autonomous-delivery-stack/scripts/hooks/validate-commit-msg.js"
+      },
+      "timeout": 10,
+      "enabled": true
+    }
+  ]
+}

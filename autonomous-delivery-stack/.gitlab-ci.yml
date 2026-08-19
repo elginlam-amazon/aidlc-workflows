@@ -1,0 +1,257 @@
+# Autonomous Delivery Stack — GitLab CI Configuration
+# Multi-agent quality gates that block merges on critical findings
+#
+# Required GitLab Settings:
+#   Settings → Merge Requests → "Pipelines must succeed" = enabled
+#
+# Required CI/CD Variables (masked, protected):
+#   KIRO_API_KEY          — Kiro CLI API key for headless execution
+#   GITLAB_QUALITY_TOKEN  — GitLab API token for posting MR comments
+#   JIRA_API_TOKEN        — Jira API token for ticket creation
+#   JIRA_URL              — Jira instance URL (e.g., https://company.atlassian.net)
+#   JIRA_PROJECT_KEY      — Jira project key for auto-created tickets
+#   KNOWLEDGE_S3_BUCKET   — S3 bucket containing knowledge bases
+#   AWS_ACCESS_KEY_ID     — AWS credentials (or use OIDC federation)
+#   AWS_SECRET_ACCESS_KEY — AWS credentials (or use OIDC federation)
+#   AWS_DEFAULT_REGION    — AWS region (e.g., ap-southeast-2)
+
+stages:
+  - build
+  - test
+  - quality-agents
+  - quality-decision
+  - deploy
+
+variables:
+  KIRO_CLI_VERSION: "latest"
+  FINDINGS_DIR: "quality-reports"
+  # Severity thresholds — configurable per-project
+  MAX_HIGH_FINDINGS: "0"
+  MAX_MEDIUM_FINDINGS: "10"
+
+# ─── Base Templates ─────────────────────────────────────────────
+
+.agent-base:
+  stage: quality-agents
+  image: amazonlinux:2023
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  before_script:
+    - |
+      # Install dependencies
+      dnf install -y git nodejs npm curl jq unzip python3.11 python3.11-pip tar gzip --quiet
+      
+      # Install Kiro CLI
+      curl -fsSL https://cli.kiro.dev/install | bash
+      export PATH="$HOME/.kiro/bin:$PATH"
+      
+      # Install AWS CLI
+      curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscliv2.zip
+      unzip -q /tmp/awscliv2.zip -d /tmp && /tmp/aws/install
+      
+      # Create findings directory
+      mkdir -p ${FINDINGS_DIR}
+      
+      # Skills carry their own references — no S3 knowledge sync needed.
+      # If you need to override org standards, sync from S3 into .kiro/skills/*/references/:
+      # aws s3 sync "s3://${KNOWLEDGE_S3_BUCKET}/${AGENT_NAME}/" .kiro/skills/${AGENT_NAME}-review/references/ --quiet
+      
+      # Prepare diff context
+      git fetch origin ${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}
+      git diff --name-only origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}...HEAD > /tmp/changed-files.txt
+  artifacts:
+    paths:
+      - ${FINDINGS_DIR}/
+    expire_in: 30 days
+  allow_failure: false
+  timeout: 15 minutes
+
+# ─── Standard Build & Test ──────────────────────────────────────
+
+build:
+  stage: build
+  script:
+    - echo "Build step — replace with your project build command"
+    - make build || true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+unit-tests:
+  stage: test
+  script:
+    - echo "Test step — replace with your project test command"
+    - make test || true
+  artifacts:
+    paths:
+      - coverage/
+    reports:
+      junit: test-results.xml
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+# ─── AI Quality Agents (parallel execution) ────────────────────
+
+coding-agent:
+  extends: .agent-base
+  variables:
+    AGENT_NAME: "coding"
+  script:
+    - |
+      # Invoke the code-review skill via Kiro CLI headless
+      git diff origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}...HEAD | \
+      kiro-cli chat --no-interactive \
+        --trust-tools=read,grep,glob,code \
+        "/code-review" \
+        > ${FINDINGS_DIR}/coding-findings.json
+    - |
+      # Validate JSON and check verdict
+      if ! jq empty ${FINDINGS_DIR}/coding-findings.json 2>/dev/null; then
+        echo "❌ Coding agent produced invalid JSON"
+        echo '{"findings":[],"summary":{"blockers":0,"high":0,"medium":0,"low":0},"verdict":"error"}' > ${FINDINGS_DIR}/coding-findings.json
+      fi
+      
+      BLOCKERS=$(jq -r '.summary.blockers // 0' ${FINDINGS_DIR}/coding-findings.json)
+      HIGH=$(jq -r '.summary.high // 0' ${FINDINGS_DIR}/coding-findings.json)
+      
+      if [ "$BLOCKERS" -gt 0 ] || [ "$HIGH" -gt 0 ]; then
+        echo "❌ Coding Agent: ${BLOCKERS} blocker(s), ${HIGH} high severity finding(s)"
+        exit 1
+      fi
+      echo "✅ Coding Agent: Pass"
+
+testing-agent:
+  extends: .agent-base
+  needs: ["unit-tests"]
+  variables:
+    AGENT_NAME: "testing"
+  script:
+    - |
+      # Invoke the test-review skill via Kiro CLI headless
+      git diff origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}...HEAD | \
+      kiro-cli chat --no-interactive \
+        --trust-tools=read,grep,glob,code \
+        "/test-review" \
+        > ${FINDINGS_DIR}/testing-findings.json
+    - |
+      if ! jq empty ${FINDINGS_DIR}/testing-findings.json 2>/dev/null; then
+        echo "❌ Testing agent produced invalid JSON"
+        echo '{"findings":[],"summary":{"blockers":0,"high":0,"medium":0,"low":0},"verdict":"error"}' > ${FINDINGS_DIR}/testing-findings.json
+      fi
+      
+      BLOCKERS=$(jq -r '.summary.blockers // 0' ${FINDINGS_DIR}/testing-findings.json)
+      HIGH=$(jq -r '.summary.high // 0' ${FINDINGS_DIR}/testing-findings.json)
+      
+      if [ "$BLOCKERS" -gt 0 ] || [ "$HIGH" -gt 0 ]; then
+        echo "❌ Testing Agent: ${BLOCKERS} blocker(s), ${HIGH} high severity finding(s)"
+        exit 1
+      fi
+      echo "✅ Testing Agent: Pass"
+
+security-agent:
+  extends: .agent-base
+  variables:
+    AGENT_NAME: "security"
+  script:
+    - |
+      # Run deterministic scanners first (results feed into AI analysis)
+      pip3.11 install semgrep bandit --quiet 2>/dev/null || true
+      
+      # Semgrep SAST
+      semgrep --config=auto --sarif -o ${FINDINGS_DIR}/semgrep.sarif . 2>/dev/null || true
+      
+      # Bandit (Python)
+      bandit -r . -f sarif -o ${FINDINGS_DIR}/bandit.sarif 2>/dev/null || true
+      
+      # Gitleaks (secrets detection)
+      curl -sSfL https://github.com/gitleaks/gitleaks/releases/latest/download/gitleaks_8.18.4_linux_x64.tar.gz | tar -xz -C /usr/local/bin/ 2>/dev/null || true
+      gitleaks detect --source . --report-format sarif --report-path ${FINDINGS_DIR}/gitleaks.sarif 2>/dev/null || true
+    - |
+      # Invoke the security-review skill — it reads SARIF files from the workspace
+      git diff origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}...HEAD | \
+      kiro-cli chat --no-interactive \
+        --trust-tools=read,grep,glob,code \
+        "/security-review --sarif ${FINDINGS_DIR}/" \
+        > ${FINDINGS_DIR}/security-findings.json
+    - |
+      if ! jq empty ${FINDINGS_DIR}/security-findings.json 2>/dev/null; then
+        echo "❌ Security agent produced invalid JSON"
+        echo '{"findings":[],"summary":{"blockers":1,"high":0,"medium":0,"low":0},"verdict":"fail"}' > ${FINDINGS_DIR}/security-findings.json
+        exit 1
+      fi
+      
+      BLOCKERS=$(jq -r '.summary.blockers // 0' ${FINDINGS_DIR}/security-findings.json)
+      HIGH=$(jq -r '.summary.high // 0' ${FINDINGS_DIR}/security-findings.json)
+      
+      if [ "$BLOCKERS" -gt 0 ] || [ "$HIGH" -gt 0 ]; then
+        echo "❌ Security Agent: ${BLOCKERS} blocker(s), ${HIGH} high severity finding(s)"
+        exit 1
+      fi
+      echo "✅ Security Agent: Pass"
+
+documentation-agent:
+  extends: .agent-base
+  variables:
+    AGENT_NAME: "documentation"
+  script:
+    - |
+      # Invoke the doc-review skill via Kiro CLI headless
+      git diff origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}...HEAD | \
+      kiro-cli chat --no-interactive \
+        --trust-tools=read,grep,glob,code \
+        "/doc-review" \
+        > ${FINDINGS_DIR}/documentation-findings.json
+    - |
+      if ! jq empty ${FINDINGS_DIR}/documentation-findings.json 2>/dev/null; then
+        echo "❌ Documentation agent produced invalid JSON"
+        echo '{"findings":[],"summary":{"blockers":0,"high":0,"medium":0,"low":0},"verdict":"error"}' > ${FINDINGS_DIR}/documentation-findings.json
+      fi
+      
+      BLOCKERS=$(jq -r '.summary.blockers // 0' ${FINDINGS_DIR}/documentation-findings.json)
+      HIGH=$(jq -r '.summary.high // 0' ${FINDINGS_DIR}/documentation-findings.json)
+      
+      if [ "$BLOCKERS" -gt 0 ] || [ "$HIGH" -gt 0 ]; then
+        echo "❌ Documentation Agent: ${BLOCKERS} blocker(s), ${HIGH} high severity finding(s)"
+        exit 1
+      fi
+      echo "✅ Documentation Agent: Pass"
+
+# ─── Quality Gate Decision ──────────────────────────────────────
+
+quality-gate-decision:
+  stage: quality-decision
+  image: python:3.12-slim
+  needs:
+    - job: coding-agent
+      artifacts: true
+    - job: testing-agent
+      artifacts: true
+    - job: security-agent
+      artifacts: true
+    - job: documentation-agent
+      artifacts: true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  allow_failure: false
+  script:
+    - pip install requests boto3 --quiet
+    - python scripts/quality-gate-aggregator.py
+  artifacts:
+    paths:
+      - ${FINDINGS_DIR}/quality-gate-summary.json
+      - ${FINDINGS_DIR}/gl-code-quality-report.json
+    reports:
+      codequality: ${FINDINGS_DIR}/gl-code-quality-report.json
+
+# ─── Deploy (only if quality gate passes) ──────────────────────
+
+deploy-staging:
+  stage: deploy
+  needs: ["quality-gate-decision"]
+  script:
+    - echo "Deploy to staging — replace with your deploy command"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: manual
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'

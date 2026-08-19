@@ -1,0 +1,1749 @@
+{
+  "nodes": [
+    {
+      "id": "config:scripts/aidlc-evaluator/pyproject.toml",
+      "type": "config",
+      "label": "pyproject.toml (root monorepo)",
+      "description": "Root uv workspace config defining 10 workspace members (execution, qualitative, quantitative, contracttest, nonfunctional, reporting, shared, ide-harness, cli-harness, trend-reports) with dev deps (pytest, ruff, bandit, semgrep). Requires Python >=3.13.",
+      "path": "scripts/aidlc-evaluator/pyproject.toml"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/run.py",
+      "type": "file",
+      "label": "run.py (unified entry point)",
+      "description": "Main CLI dispatcher that routes evaluation modes (full, cli, ide, batch, compare, ext-test, ext-report, trend, test) to specialized scripts in scripts/ via subprocess delegation.",
+      "path": "scripts/aidlc-evaluator/run.py"
+    },
+    {
+      "id": "config:scripts/aidlc-evaluator/config/default.yaml",
+      "type": "config",
+      "label": "default.yaml",
+      "description": "Default configuration for AIDLC runner: Bedrock model IDs (claude-opus-4-6-v1), swarm limits (200 handoffs/iterations, 14400s timeout), sandbox settings (Docker, 2GB RAM), and execution timeouts.",
+      "path": "scripts/aidlc-evaluator/config/default.yaml"
+    },
+    {
+      "id": "document:scripts/aidlc-evaluator/README.md",
+      "type": "document",
+      "label": "README.md",
+      "description": "Primary documentation for the AIDLC evaluation framework covering quickstart, package overview, configuration, and usage examples.",
+      "path": "scripts/aidlc-evaluator/README.md"
+    },
+    {
+      "id": "document:scripts/aidlc-evaluator/ARCHITECTURE.md",
+      "type": "document",
+      "label": "ARCHITECTURE.md",
+      "description": "Detailed architecture documentation describing the monorepo structure, package responsibilities, data flow, and evaluation pipeline stages.",
+      "path": "scripts/aidlc-evaluator/ARCHITECTURE.md"
+    },
+    {
+      "id": "document:scripts/aidlc-evaluator/CONTRIBUTING.md",
+      "type": "document",
+      "label": "CONTRIBUTING.md",
+      "description": "Contribution guidelines for the evaluator framework.",
+      "path": "scripts/aidlc-evaluator/CONTRIBUTING.md"
+    },
+    {
+      "id": "document:scripts/aidlc-evaluator/FAQ.md",
+      "type": "document",
+      "label": "FAQ.md",
+      "description": "Frequently asked questions about the evaluator framework.",
+      "path": "scripts/aidlc-evaluator/FAQ.md"
+    },
+    {
+      "id": "document:scripts/aidlc-evaluator/docs/extension-hook-testing.md",
+      "type": "document",
+      "label": "extension-hook-testing.md",
+      "description": "Documentation for testing AIDLC extension hooks with different opt-in configurations.",
+      "path": "scripts/aidlc-evaluator/docs/extension-hook-testing.md"
+    },
+    {
+      "id": "document:scripts/aidlc-evaluator/docs/file-structure.md",
+      "type": "document",
+      "label": "file-structure.md",
+      "description": "Reference for the evaluator file and directory structure.",
+      "path": "scripts/aidlc-evaluator/docs/file-structure.md"
+    },
+    {
+      "id": "document:scripts/aidlc-evaluator/docs/ide-harness-design.md",
+      "type": "document",
+      "label": "ide-harness-design.md",
+      "description": "Design documentation for the IDE harness adapter pattern and orchestration flow.",
+      "path": "scripts/aidlc-evaluator/docs/ide-harness-design.md"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/scripts/run_evaluation.py",
+      "type": "file",
+      "label": "run_evaluation.py",
+      "description": "Full evaluation suite script orchestrating 6 stages: execution, post-run tests, quantitative analysis, contract testing, qualitative scoring, and report generation.",
+      "path": "scripts/aidlc-evaluator/scripts/run_evaluation.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/scripts/run_batch_evaluation.py",
+      "type": "file",
+      "label": "run_batch_evaluation.py",
+      "description": "Batch evaluation script running evaluations across multiple Bedrock models for comparison.",
+      "path": "scripts/aidlc-evaluator/scripts/run_batch_evaluation.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/scripts/run_cli_evaluation.py",
+      "type": "file",
+      "label": "run_cli_evaluation.py",
+      "description": "CLI evaluation script driving AIDLC workflows through CLI adapters (kiro-cli, claude-code) and then scoring outputs.",
+      "path": "scripts/aidlc-evaluator/scripts/run_cli_evaluation.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/scripts/run_comparison_report.py",
+      "type": "file",
+      "label": "run_comparison_report.py",
+      "description": "Cross-model comparison report generator from batch evaluation runs.",
+      "path": "scripts/aidlc-evaluator/scripts/run_comparison_report.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/scripts/run_extension_test.py",
+      "type": "file",
+      "label": "run_extension_test.py",
+      "description": "Extension hook testing script comparing workflow outputs with different opt-in configurations (all-yes vs all-no).",
+      "path": "scripts/aidlc-evaluator/scripts/run_extension_test.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/scripts/run_ide_evaluation.py",
+      "type": "file",
+      "label": "run_ide_evaluation.py",
+      "description": "IDE evaluation script driving AIDLC workflows through IDE adapters (cursor, cline, kiro, copilot, windsurf) and scoring outputs.",
+      "path": "scripts/aidlc-evaluator/scripts/run_ide_evaluation.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/scripts/run_trend_report.py",
+      "type": "file",
+      "label": "run_trend_report.py",
+      "description": "Trend report generation script across AIDLC rules releases.",
+      "path": "scripts/aidlc-evaluator/scripts/run_trend_report.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/scripts/regenerate_extension_report.py",
+      "type": "file",
+      "label": "regenerate_extension_report.py",
+      "description": "Regenerates extension test comparison reports from completed run data.",
+      "path": "scripts/aidlc-evaluator/scripts/regenerate_extension_report.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/scripts/regenerate_single_report.py",
+      "type": "file",
+      "label": "regenerate_single_report.py",
+      "description": "Regenerates a single evaluation report from existing run artifacts.",
+      "path": "scripts/aidlc-evaluator/scripts/regenerate_single_report.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/__init__.py",
+      "type": "file",
+      "label": "aidlc_runner/__init__.py",
+      "description": "Package init for the execution package (aidlc-runner).",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/__init__.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/cli.py",
+      "type": "file",
+      "label": "aidlc_runner/cli.py",
+      "description": "CLI interface for aidlc-runner providing --vision, --config, --aws-profile, model overrides, and rules configuration arguments.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/cli.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py",
+      "type": "file",
+      "label": "aidlc_runner/config.py",
+      "description": "Configuration loading with dataclass hierarchy (RunnerConfig > AwsConfig, ModelsConfig, AidlcConfig, SwarmConfig, RunsConfig, ExecutionConfig) and YAML merge logic.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py",
+      "type": "file",
+      "label": "aidlc_runner/runner.py",
+      "description": "Main runner orchestrating run folder creation, AIDLC rules setup (git clone or local copy), Strands agent creation (executor + simulator), and Swarm execution with progress hooks.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/metrics.py",
+      "type": "file",
+      "label": "aidlc_runner/metrics.py",
+      "description": "MetricsCollector accumulating token usage, handoff timings, errors, context size samples, and artifact counts during execution; writes run-metrics.yaml.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/metrics.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/post_run.py",
+      "type": "file",
+      "label": "aidlc_runner/post_run.py",
+      "description": "Post-run test evaluation: detects project type (Python/Node/Rust/Go), installs dependencies, runs tests, optionally in a Docker sandbox, and writes test-results.yaml.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/post_run.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/progress.py",
+      "type": "file",
+      "label": "aidlc_runner/progress.py",
+      "description": "Progress reporting with AgentProgressHandler (tool-use callback printing to stderr, error recording) and SwarmProgressHook (node start/stop timing).",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/progress.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/executor.py",
+      "type": "file",
+      "label": "agents/executor.py",
+      "description": "Creates the AIDLC Executor agent (Strands Agent with Bedrock model) with file tools, rule loader, and optional run_command. Contains the full executor system prompt defining the 13-stage workflow.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/executor.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/simulator.py",
+      "type": "file",
+      "label": "agents/simulator.py",
+      "description": "Creates the Human Simulator agent (Strands Agent with Bedrock model) that answers questions, approves documents, and reviews code based on a provided vision document.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/simulator.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/file_ops.py",
+      "type": "file",
+      "label": "tools/file_ops.py",
+      "description": "Factory creating scoped file tools (read_file, write_file, list_files) bound to a run folder with path traversal prevention.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/file_ops.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/rule_loader.py",
+      "type": "file",
+      "label": "tools/rule_loader.py",
+      "description": "Factory creating a load_rule tool that reads AIDLC rule markdown files on demand from the rules directory (aws-aidlc-rules/ and aws-aidlc-rule-details/).",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/rule_loader.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/run_command.py",
+      "type": "file",
+      "label": "tools/run_command.py",
+      "description": "Factory creating a run_command tool for shell execution in workspace/ with restricted env, timeout, output truncation, and credential scrubbing.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/run_command.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/__init__.py",
+      "type": "file",
+      "label": "qualitative/__init__.py",
+      "description": "Package init exporting compare_runs, HeuristicScorer, LlmScorer, ComparisonResult, DocumentScore, PhaseScore.",
+      "path": "scripts/aidlc-evaluator/packages/qualitative/src/qualitative/__init__.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py",
+      "type": "file",
+      "label": "qualitative/scorer.py",
+      "description": "Scoring implementations: HeuristicScorer (cosine similarity + Jaccard on identifiers/headings) and LlmScorer (Bedrock Converse API with structured JSON prompt for intent/design/completeness evaluation).",
+      "path": "scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/comparator.py",
+      "type": "file",
+      "label": "qualitative/comparator.py",
+      "description": "Comparison orchestrator: loads documents from reference and candidate, pairs them by path, scores each pair, aggregates into PhaseScores, and outputs ComparisonResult to YAML.",
+      "path": "scripts/aidlc-evaluator/packages/qualitative/src/qualitative/comparator.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/document.py",
+      "type": "file",
+      "label": "qualitative/document.py",
+      "description": "Document loading (rglob *.md from aidlc-docs), phase classification (inception/construction/other), and pairing logic matching reference vs candidate by relative path.",
+      "path": "scripts/aidlc-evaluator/packages/qualitative/src/qualitative/document.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/models.py",
+      "type": "file",
+      "label": "qualitative/models.py",
+      "description": "Data models: DocumentScore (intent/design/completeness/overall), PhaseScore (per-phase averages), ComparisonResult (full comparison with serialization).",
+      "path": "scripts/aidlc-evaluator/packages/qualitative/src/qualitative/models.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/__init__.py",
+      "type": "file",
+      "label": "quantitative/__init__.py",
+      "description": "Package init exporting scan_workspace, write_report, print_report, QualityReport, ToolResult, LintFinding, SecurityFinding.",
+      "path": "scripts/aidlc-evaluator/packages/quantitative/src/quantitative/__init__.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py",
+      "type": "file",
+      "label": "quantitative/analyzers.py",
+      "description": "Static analysis runners wrapping external CLI tools: run_ruff (Python lint), run_bandit (Python security), run_eslint (JS/TS lint), run_npm_audit (JS security), run_semgrep (multi-lang security), run_cpd (PMD code duplication).",
+      "path": "scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/scanner.py",
+      "type": "file",
+      "label": "quantitative/scanner.py",
+      "description": "Orchestrator detecting project type (Python/Node via markers), running appropriate analyzers, and producing a QualityReport with summary.",
+      "path": "scripts/aidlc-evaluator/packages/quantitative/src/quantitative/scanner.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/models.py",
+      "type": "file",
+      "label": "quantitative/models.py",
+      "description": "Data models: LintFinding, SecurityFinding, DuplicationFinding, ToolResult, QualityReport with compute_summary().",
+      "path": "scripts/aidlc-evaluator/packages/quantitative/src/quantitative/models.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/__init__.py",
+      "type": "file",
+      "label": "reporting/__init__.py",
+      "description": "Package init exporting collect, write_markdown, write_html, render_html, render_markdown, BaselineMetrics, compare, promote, extract_baseline, etc.",
+      "path": "scripts/aidlc-evaluator/packages/reporting/src/reporting/__init__.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/collector.py",
+      "type": "file",
+      "label": "reporting/collector.py",
+      "description": "Collects all run YAML artifacts (run-meta, run-metrics, test-results, quality-report, contract-test-results, qualitative-comparison) into a unified ReportData structure.",
+      "path": "scripts/aidlc-evaluator/packages/reporting/src/reporting/collector.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/baseline.py",
+      "type": "file",
+      "label": "reporting/baseline.py",
+      "description": "Golden baseline management: extract_baseline() creates a flat BaselineMetrics from ReportData, promote() saves it, compare_run_to_baseline() computes deltas for regression detection.",
+      "path": "scripts/aidlc-evaluator/packages/reporting/src/reporting/baseline.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/render_html.py",
+      "type": "file",
+      "label": "reporting/render_html.py",
+      "description": "HTML report renderer generating a self-contained evaluation report with styling, charts, and all evaluation dimensions.",
+      "path": "scripts/aidlc-evaluator/packages/reporting/src/reporting/render_html.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/render_md.py",
+      "type": "file",
+      "label": "reporting/render_md.py",
+      "description": "Markdown report renderer generating a comprehensive evaluation report with tables for all dimensions.",
+      "path": "scripts/aidlc-evaluator/packages/reporting/src/reporting/render_md.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/shared/src/shared/__init__.py",
+      "type": "file",
+      "label": "shared/__init__.py",
+      "description": "Package init for shared utilities.",
+      "path": "scripts/aidlc-evaluator/packages/shared/src/shared/__init__.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/shared/src/shared/credential_scrubber.py",
+      "type": "file",
+      "label": "shared/credential_scrubber.py",
+      "description": "Credential scrubbing utilities detecting and redacting AWS keys, JWT tokens, GitHub tokens, and generic API keys from text output.",
+      "path": "scripts/aidlc-evaluator/packages/shared/src/shared/credential_scrubber.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/shared/src/shared/io.py",
+      "type": "file",
+      "label": "shared/io.py",
+      "description": "Safe I/O helpers: atomic_yaml_dump() writes YAML atomically via temp file + rename to prevent partial writes.",
+      "path": "scripts/aidlc-evaluator/packages/shared/src/shared/io.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/shared/src/shared/sandbox.py",
+      "type": "file",
+      "label": "shared/sandbox.py",
+      "description": "Docker sandbox for running untrusted commands: is_docker_available(), sandbox_run() executing commands in isolated containers with credential scrubbing.",
+      "path": "scripts/aidlc-evaluator/packages/shared/src/shared/sandbox.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/shared/src/shared/scenario.py",
+      "type": "file",
+      "label": "shared/scenario.py",
+      "description": "Scenario discovery/loading from test_cases/ directories: Scenario dataclass with vision/tech-env/golden paths, load_scenario(), list_scenarios(), resolve_scenario().",
+      "path": "scripts/aidlc-evaluator/packages/shared/src/shared/scenario.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/__init__.py",
+      "type": "file",
+      "label": "contracttest/__init__.py",
+      "description": "Package init exporting load_spec, run_contract_tests, write_results, print_results, ContractSpec, ContractTestResults.",
+      "path": "scripts/aidlc-evaluator/packages/contracttest/src/contracttest/__init__.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/runner.py",
+      "type": "file",
+      "label": "contracttest/runner.py",
+      "description": "Contract test execution: launches server, sends HTTP requests per test case, validates status codes and response bodies with recursive matching and float tolerance.",
+      "path": "scripts/aidlc-evaluator/packages/contracttest/src/contracttest/runner.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/server.py",
+      "type": "file",
+      "label": "contracttest/server.py",
+      "description": "Server process management for contract testing: spawns uvicorn subprocess or Docker container, waits for startup via health check polling.",
+      "path": "scripts/aidlc-evaluator/packages/contracttest/src/contracttest/server.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/spec.py",
+      "type": "file",
+      "label": "contracttest/spec.py",
+      "description": "OpenAPI spec loader parsing x-test-cases extensions to extract test cases with request bodies and expected responses.",
+      "path": "scripts/aidlc-evaluator/packages/contracttest/src/contracttest/spec.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/__init__.py",
+      "type": "file",
+      "label": "trend_reports/__init__.py",
+      "description": "Package init exporting collect_trend_data, compute_deltas, render_trend_markdown, render_trend_html, render_trend_yaml, check_regressions, and all data models.",
+      "path": "scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/__init__.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/collector.py",
+      "type": "file",
+      "label": "trend_reports/collector.py",
+      "description": "Trend data collection: extracts YAMLs from zip/directory bundles, classifies runs (release/main/PR), computes version deltas, and assembles TrendData.",
+      "path": "scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/collector.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/fetcher.py",
+      "type": "file",
+      "label": "trend_reports/fetcher.py",
+      "description": "Data retrieval via gh CLI: fetches GitHub release lists and downloads release artifacts for trend analysis.",
+      "path": "scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/fetcher.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/gate.py",
+      "type": "file",
+      "label": "trend_reports/gate.py",
+      "description": "CI regression gate: check_regressions() compares latest vs previous release on contract test pass rate, unit test failures, and qualitative score (0.02 tolerance).",
+      "path": "scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/gate.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/models.py",
+      "type": "file",
+      "label": "trend_reports/models.py",
+      "description": "Data models for trend reports: RunData, TrendData, BaselineMetrics, GateResult, VersionDelta, SemVer, InfraFailure, RunType enum.",
+      "path": "scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/models.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/render_html.py",
+      "type": "file",
+      "label": "trend_reports/render_html.py",
+      "description": "HTML renderer for trend reports with sparklines, comparison tables, and regression annotations.",
+      "path": "scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/render_html.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/render_md.py",
+      "type": "file",
+      "label": "trend_reports/render_md.py",
+      "description": "Markdown renderer for trend reports.",
+      "path": "scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/render_md.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/render_yaml.py",
+      "type": "file",
+      "label": "trend_reports/render_yaml.py",
+      "description": "YAML renderer for trend reports (machine-readable output).",
+      "path": "scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/render_yaml.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/sparkline.py",
+      "type": "file",
+      "label": "trend_reports/sparkline.py",
+      "description": "Unicode sparkline generator for trend visualization in terminal and markdown.",
+      "path": "scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/sparkline.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/__init__.py",
+      "type": "file",
+      "label": "ide_harness/__init__.py",
+      "description": "Package init exporting IDEAdapter, AdapterConfig, AdapterResult, get_adapter, list_adapters.",
+      "path": "scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/__init__.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapter.py",
+      "type": "file",
+      "label": "ide_harness/adapter.py",
+      "description": "Abstract IDEAdapter base class defining the adapter protocol: name property, check_prerequisites(), and run(config) -> AdapterResult.",
+      "path": "scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapter.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/orchestrator.py",
+      "type": "file",
+      "label": "ide_harness/orchestrator.py",
+      "description": "IDE evaluation orchestrator: checks prerequisites, runs adapter, verifies aidlc-docs output, invokes run_evaluation.py --evaluate-only for scoring.",
+      "path": "scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/orchestrator.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/normalizer.py",
+      "type": "file",
+      "label": "ide_harness/normalizer.py",
+      "description": "Output normalizer mapping IDE workspace output to the evaluation-compatible run folder layout (aidlc-docs/, workspace/, run-meta.yaml, run-metrics.yaml).",
+      "path": "scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/normalizer.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/prompt_template.py",
+      "type": "file",
+      "label": "ide_harness/prompt_template.py",
+      "description": "Prompt template rendering for IDE adapters.",
+      "path": "scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/prompt_template.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/registry.py",
+      "type": "file",
+      "label": "ide_harness/registry.py",
+      "description": "Adapter registry mapping names (kiro, cursor, cline, copilot, windsurf, antigravity) to adapter classes via lazy imports.",
+      "path": "scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/registry.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/kiro.py",
+      "type": "file",
+      "label": "adapters/kiro.py (IDE)",
+      "description": "Kiro IDE adapter using pexpect to drive interactive kiro-cli sessions with AIDLC rules injected via .kiro/steering/.",
+      "path": "scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/kiro.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/cursor.py",
+      "type": "file",
+      "label": "adapters/cursor.py",
+      "description": "Cursor IDE adapter for automated evaluation.",
+      "path": "scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/cursor.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/cline.py",
+      "type": "file",
+      "label": "adapters/cline.py",
+      "description": "Cline IDE adapter for automated evaluation.",
+      "path": "scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/cline.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/copilot.py",
+      "type": "file",
+      "label": "adapters/copilot.py",
+      "description": "GitHub Copilot IDE adapter for automated evaluation.",
+      "path": "scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/copilot.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/windsurf.py",
+      "type": "file",
+      "label": "adapters/windsurf.py",
+      "description": "Windsurf IDE adapter for automated evaluation.",
+      "path": "scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/windsurf.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/antigravity.py",
+      "type": "file",
+      "label": "adapters/antigravity.py",
+      "description": "Antigravity IDE adapter stub for automated evaluation.",
+      "path": "scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/antigravity.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/__init__.py",
+      "type": "file",
+      "label": "cli_harness/__init__.py",
+      "description": "Package init exporting CLIAdapter, AdapterConfig, AdapterResult, get_adapter, list_adapters.",
+      "path": "scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/__init__.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapter.py",
+      "type": "file",
+      "label": "cli_harness/adapter.py",
+      "description": "Abstract CLIAdapter base class defining the adapter protocol for CLI-based automation: name, check_prerequisites(), run(config) -> AdapterResult.",
+      "path": "scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapter.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/orchestrator.py",
+      "type": "file",
+      "label": "cli_harness/orchestrator.py",
+      "description": "CLI evaluation orchestrator: checks prerequisites, runs adapter, normalizes run folder (cleans workspace of input files), invokes evaluation pipeline.",
+      "path": "scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/orchestrator.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/normalizer.py",
+      "type": "file",
+      "label": "cli_harness/normalizer.py",
+      "description": "CLI output normalizer mapping CLI workspace output to the evaluation-compatible run folder layout.",
+      "path": "scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/normalizer.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/prompt_template.py",
+      "type": "file",
+      "label": "cli_harness/prompt_template.py",
+      "description": "Prompt template rendering for CLI adapters.",
+      "path": "scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/prompt_template.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/registry.py",
+      "type": "file",
+      "label": "cli_harness/registry.py",
+      "description": "CLI adapter registry mapping names (kiro-cli, claude-code) to adapter classes via lazy imports.",
+      "path": "scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/registry.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapters/claude_code.py",
+      "type": "file",
+      "label": "adapters/claude_code.py",
+      "description": "Claude Code CLI adapter for automated evaluation via claude CLI subprocess.",
+      "path": "scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapters/claude_code.py"
+    },
+    {
+      "id": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapters/kiro_cli.py",
+      "type": "file",
+      "label": "adapters/kiro_cli.py",
+      "description": "Kiro CLI adapter using kiro-cli chat --no-interactive --trust-all-tools for headless AIDLC workflow execution.",
+      "path": "scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapters/kiro_cli.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py:RunnerConfig",
+      "type": "class",
+      "label": "RunnerConfig",
+      "description": "Root configuration dataclass composing AwsConfig, ModelsConfig, AidlcConfig, SwarmConfig, RunsConfig, and ExecutionConfig.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py:AidlcConfig",
+      "type": "class",
+      "label": "AidlcConfig",
+      "description": "AIDLC rules configuration: source (git/local), repo URL, ref, local path.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py:ExecutionConfig",
+      "type": "class",
+      "label": "ExecutionConfig",
+      "description": "Execution settings: enabled flag, command_timeout, post_run_tests, sandbox config.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/metrics.py:MetricsCollector",
+      "type": "class",
+      "label": "MetricsCollector",
+      "description": "Accumulates metrics during a run (handoffs, errors, context samples) and serializes to run-metrics.yaml post-completion with token counts, timing, artifacts, and context size stats.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/metrics.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/progress.py:AgentProgressHandler",
+      "type": "class",
+      "label": "AgentProgressHandler",
+      "description": "Callback handler printing tool-use progress to stderr and recording error/retry events to MetricsCollector.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/progress.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/progress.py:SwarmProgressHook",
+      "type": "class",
+      "label": "SwarmProgressHook",
+      "description": "Strands hook printing node start/stop and recording per-handoff durations to MetricsCollector.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/progress.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py:run",
+      "type": "function",
+      "label": "run()",
+      "description": "Main execution function: creates run folder, copies vision/tech-env, sets up rules, creates executor+simulator agents, runs Strands Swarm, writes metrics, runs post-tests.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py:create_run_folder",
+      "type": "function",
+      "label": "create_run_folder()",
+      "description": "Creates timestamped run directory with aidlc-docs/inception, aidlc-docs/construction, workspace subdirectories.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py:setup_rules",
+      "type": "function",
+      "label": "setup_rules()",
+      "description": "Sets up AIDLC rules in run folder via git clone (with depth=1) or local copy.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/executor.py:create_executor",
+      "type": "function",
+      "label": "create_executor()",
+      "description": "Factory creating the AIDLC Executor Strands Agent with BedrockModel, file tools, rule_loader, optional run_command, and the full 13-stage system prompt.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/executor.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/simulator.py:create_simulator",
+      "type": "function",
+      "label": "create_simulator()",
+      "description": "Factory creating the Human Simulator Strands Agent with BedrockModel, file tools, and vision-content-injected system prompt.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/simulator.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/file_ops.py:make_file_tools",
+      "type": "function",
+      "label": "make_file_tools()",
+      "description": "Factory creating read_file, write_file, list_files tools bound to a run folder with path traversal prevention.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/file_ops.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/rule_loader.py:make_rule_loader",
+      "type": "function",
+      "label": "make_rule_loader()",
+      "description": "Factory creating load_rule tool for on-demand AIDLC rule file reading.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/rule_loader.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/run_command.py:make_run_command",
+      "type": "function",
+      "label": "make_run_command()",
+      "description": "Factory creating run_command tool for shell execution with restricted env, timeout, and credential scrubbing.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/run_command.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/post_run.py:run_post_evaluation",
+      "type": "function",
+      "label": "run_post_evaluation()",
+      "description": "Detects project type in workspace, installs dependencies, runs tests (optionally sandboxed), writes test-results.yaml.",
+      "path": "scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/post_run.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py:HeuristicScorer",
+      "type": "class",
+      "label": "HeuristicScorer",
+      "description": "Fast deterministic scorer using cosine similarity on term frequencies, Jaccard on identifiers/headings, and heading completeness ratio.",
+      "path": "scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py:LlmScorer",
+      "type": "class",
+      "label": "LlmScorer",
+      "description": "LLM-based scorer using Bedrock Converse API for semantic evaluation of intent/design/completeness; falls back to HeuristicScorer on failure.",
+      "path": "scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/models.py:DocumentScore",
+      "type": "class",
+      "label": "DocumentScore",
+      "description": "Similarity scores for a document pair: intent_similarity, design_similarity, completeness, overall (weighted 0.4/0.4/0.2).",
+      "path": "scripts/aidlc-evaluator/packages/qualitative/src/qualitative/models.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/models.py:ComparisonResult",
+      "type": "class",
+      "label": "ComparisonResult",
+      "description": "Full comparison result with per-phase scores, unmatched documents, overall score, and YAML serialization.",
+      "path": "scripts/aidlc-evaluator/packages/qualitative/src/qualitative/models.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/comparator.py:compare_runs",
+      "type": "function",
+      "label": "compare_runs()",
+      "description": "Main comparison orchestrator: loads reference/candidate docs, pairs by path, scores each pair, aggregates into PhaseScores, returns ComparisonResult.",
+      "path": "scripts/aidlc-evaluator/packages/qualitative/src/qualitative/comparator.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py:run_ruff",
+      "type": "function",
+      "label": "run_ruff()",
+      "description": "Runs ruff linter on Python projects, parses JSON output into LintFinding list.",
+      "path": "scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py:run_bandit",
+      "type": "function",
+      "label": "run_bandit()",
+      "description": "Runs bandit security scanner, parses JSON output into SecurityFinding list with CWE extraction.",
+      "path": "scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py:run_semgrep",
+      "type": "function",
+      "label": "run_semgrep()",
+      "description": "Runs semgrep security scanner with auto config, parses JSON into SecurityFinding list.",
+      "path": "scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py:run_cpd",
+      "type": "function",
+      "label": "run_cpd()",
+      "description": "Runs PMD CPD (copy-paste detector), parses XML output into DuplicationFinding list.",
+      "path": "scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/scanner.py:scan_workspace",
+      "type": "function",
+      "label": "scan_workspace()",
+      "description": "Detects project type via BFS for markers, runs appropriate analyzers, returns QualityReport.",
+      "path": "scripts/aidlc-evaluator/packages/quantitative/src/quantitative/scanner.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/models.py:QualityReport",
+      "type": "class",
+      "label": "QualityReport (quantitative)",
+      "description": "Aggregated quality report with lint, security, semgrep, and duplication ToolResults plus computed summary dict.",
+      "path": "scripts/aidlc-evaluator/packages/quantitative/src/quantitative/models.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/reporting/src/reporting/collector.py:collect",
+      "type": "function",
+      "label": "collect()",
+      "description": "Reads all YAML artifacts from a run folder and assembles a unified ReportData structure.",
+      "path": "scripts/aidlc-evaluator/packages/reporting/src/reporting/collector.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/reporting/src/reporting/collector.py:ReportData",
+      "type": "class",
+      "label": "ReportData",
+      "description": "Unified report data aggregating RunMeta, RunMetrics, TestResults, QualityReport, ContractResults, QualitativeResults, and baseline comparison.",
+      "path": "scripts/aidlc-evaluator/packages/reporting/src/reporting/collector.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/reporting/src/reporting/baseline.py:BaselineMetrics",
+      "type": "class",
+      "label": "BaselineMetrics (reporting)",
+      "description": "Flat numeric snapshot of a run's key metrics for regression comparison: tokens, timing, artifacts, test results, quality scores.",
+      "path": "scripts/aidlc-evaluator/packages/reporting/src/reporting/baseline.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/reporting/src/reporting/baseline.py:extract_baseline",
+      "type": "function",
+      "label": "extract_baseline()",
+      "description": "Extracts a flat BaselineMetrics from a fully-collected ReportData for golden baseline promotion.",
+      "path": "scripts/aidlc-evaluator/packages/reporting/src/reporting/baseline.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapter.py:IDEAdapter",
+      "type": "class",
+      "label": "IDEAdapter",
+      "description": "Abstract base class for IDE automation adapters defining name, check_prerequisites(), and run() interface.",
+      "path": "scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapter.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/kiro.py:KiroAdapter",
+      "type": "class",
+      "label": "KiroAdapter",
+      "description": "Kiro IDE adapter using pexpect to drive interactive kiro-cli sessions.",
+      "path": "scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/kiro.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/orchestrator.py:run_ide_evaluation",
+      "type": "function",
+      "label": "run_ide_evaluation() (IDE)",
+      "description": "Full IDE evaluation pipeline: prerequisite check, adapter.run(), output verification, scoring via run_evaluation.py --evaluate-only.",
+      "path": "scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/orchestrator.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/normalizer.py:normalize_output",
+      "type": "function",
+      "label": "normalize_output() (IDE)",
+      "description": "Maps IDE workspace output to evaluation-compatible layout: copies aidlc-docs, workspace files, generates run-meta.yaml and run-metrics.yaml.",
+      "path": "scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/normalizer.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapter.py:CLIAdapter",
+      "type": "class",
+      "label": "CLIAdapter",
+      "description": "Abstract base class for CLI automation adapters defining name, check_prerequisites(), and run() interface.",
+      "path": "scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapter.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapters/kiro_cli.py:KiroCLIAdapter",
+      "type": "class",
+      "label": "KiroCLIAdapter",
+      "description": "Kiro CLI adapter using kiro-cli chat --no-interactive --trust-all-tools subprocess for headless execution.",
+      "path": "scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapters/kiro_cli.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/orchestrator.py:run_cli_evaluation",
+      "type": "function",
+      "label": "run_cli_evaluation() (CLI)",
+      "description": "Full CLI evaluation pipeline: prerequisite check, adapter.run(), run folder normalization, scoring via run_evaluation.py --evaluate-only.",
+      "path": "scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/orchestrator.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/runner.py:ContractTestResults",
+      "type": "class",
+      "label": "ContractTestResults",
+      "description": "Contract test results: total/passed/failed/errors counts, server_started flag, and list of CaseResult.",
+      "path": "scripts/aidlc-evaluator/packages/contracttest/src/contracttest/runner.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/server.py:ServerProcess",
+      "type": "class",
+      "label": "ServerProcess",
+      "description": "Manages uvicorn subprocess or Docker container for contract testing with port forwarding and health check polling.",
+      "path": "scripts/aidlc-evaluator/packages/contracttest/src/contracttest/server.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/runner.py:run_contract_tests",
+      "type": "function",
+      "label": "run_contract_tests()",
+      "description": "Launches server, executes HTTP test cases from OpenAPI spec, validates responses, returns ContractTestResults.",
+      "path": "scripts/aidlc-evaluator/packages/contracttest/src/contracttest/runner.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/collector.py:collect_trend_data",
+      "type": "function",
+      "label": "collect_trend_data()",
+      "description": "Extracts and classifies run data from zip/directory bundles, computes version deltas, assembles TrendData.",
+      "path": "scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/collector.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/gate.py:check_regressions",
+      "type": "function",
+      "label": "check_regressions()",
+      "description": "CI regression gate comparing latest vs previous release on contract tests, unit tests, and qualitative score.",
+      "path": "scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/gate.py"
+    },
+    {
+      "id": "class:scripts/aidlc-evaluator/packages/shared/src/shared/scenario.py:Scenario",
+      "type": "class",
+      "label": "Scenario",
+      "description": "Parsed scenario.yaml manifest with name, description, status, and resolved paths to vision, tech-env, openapi, golden baseline, and golden aidlc-docs.",
+      "path": "scripts/aidlc-evaluator/packages/shared/src/shared/scenario.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/shared/src/shared/scenario.py:resolve_scenario",
+      "type": "function",
+      "label": "resolve_scenario()",
+      "description": "Resolves a scenario name or path to a Scenario object, looking in test_cases/ directory.",
+      "path": "scripts/aidlc-evaluator/packages/shared/src/shared/scenario.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/shared/src/shared/io.py:atomic_yaml_dump",
+      "type": "function",
+      "label": "atomic_yaml_dump()",
+      "description": "Writes YAML data atomically via temp file + os.replace to prevent partial writes.",
+      "path": "scripts/aidlc-evaluator/packages/shared/src/shared/io.py"
+    },
+    {
+      "id": "function:scripts/aidlc-evaluator/packages/shared/src/shared/credential_scrubber.py:scrub_credentials",
+      "type": "function",
+      "label": "scrub_credentials()",
+      "description": "Detects and redacts AWS keys, JWT tokens, GitHub tokens, and API keys from text using regex patterns.",
+      "path": "scripts/aidlc-evaluator/packages/shared/src/shared/credential_scrubber.py"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:scripts/aidlc-evaluator/run.py",
+      "target": "file:scripts/aidlc-evaluator/scripts/run_evaluation.py",
+      "type": "calls",
+      "label": "dispatches to (full, test modes)"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/run.py",
+      "target": "file:scripts/aidlc-evaluator/scripts/run_cli_evaluation.py",
+      "type": "calls",
+      "label": "dispatches to (cli mode)"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/run.py",
+      "target": "file:scripts/aidlc-evaluator/scripts/run_ide_evaluation.py",
+      "type": "calls",
+      "label": "dispatches to (ide mode)"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/run.py",
+      "target": "file:scripts/aidlc-evaluator/scripts/run_batch_evaluation.py",
+      "type": "calls",
+      "label": "dispatches to (batch mode)"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/run.py",
+      "target": "file:scripts/aidlc-evaluator/scripts/run_comparison_report.py",
+      "type": "calls",
+      "label": "dispatches to (compare mode)"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/run.py",
+      "target": "file:scripts/aidlc-evaluator/scripts/run_extension_test.py",
+      "type": "calls",
+      "label": "dispatches to (ext-test mode)"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/run.py",
+      "target": "file:scripts/aidlc-evaluator/scripts/regenerate_extension_report.py",
+      "type": "calls",
+      "label": "dispatches to (ext-report mode)"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/run.py",
+      "target": "file:scripts/aidlc-evaluator/scripts/run_trend_report.py",
+      "type": "calls",
+      "label": "dispatches to (trend mode)"
+    },
+    {
+      "source": "config:scripts/aidlc-evaluator/pyproject.toml",
+      "target": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/__init__.py",
+      "type": "depends_on",
+      "label": "workspace member: aidlc-runner"
+    },
+    {
+      "source": "config:scripts/aidlc-evaluator/pyproject.toml",
+      "target": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/__init__.py",
+      "type": "depends_on",
+      "label": "workspace member: aidlc-qualitative"
+    },
+    {
+      "source": "config:scripts/aidlc-evaluator/pyproject.toml",
+      "target": "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/__init__.py",
+      "type": "depends_on",
+      "label": "workspace member: aidlc-quantitative"
+    },
+    {
+      "source": "config:scripts/aidlc-evaluator/pyproject.toml",
+      "target": "file:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/__init__.py",
+      "type": "depends_on",
+      "label": "workspace member: aidlc-contracttest"
+    },
+    {
+      "source": "config:scripts/aidlc-evaluator/pyproject.toml",
+      "target": "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/__init__.py",
+      "type": "depends_on",
+      "label": "workspace member: aidlc-reporting"
+    },
+    {
+      "source": "config:scripts/aidlc-evaluator/pyproject.toml",
+      "target": "file:scripts/aidlc-evaluator/packages/shared/src/shared/__init__.py",
+      "type": "depends_on",
+      "label": "workspace member: aidlc-shared"
+    },
+    {
+      "source": "config:scripts/aidlc-evaluator/pyproject.toml",
+      "target": "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/__init__.py",
+      "type": "depends_on",
+      "label": "workspace member: aidlc-trend-reports"
+    },
+    {
+      "source": "config:scripts/aidlc-evaluator/pyproject.toml",
+      "target": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/__init__.py",
+      "type": "depends_on",
+      "label": "workspace member: ide-harness"
+    },
+    {
+      "source": "config:scripts/aidlc-evaluator/pyproject.toml",
+      "target": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/__init__.py",
+      "type": "depends_on",
+      "label": "workspace member: cli-harness"
+    },
+    {
+      "source": "config:scripts/aidlc-evaluator/config/default.yaml",
+      "target": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py",
+      "type": "configures",
+      "label": "loaded by load_config()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/cli.py",
+      "target": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py",
+      "type": "imports",
+      "label": "imports default_config_path, load_config"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/cli.py",
+      "target": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py",
+      "type": "imports",
+      "label": "imports run"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py",
+      "target": "file:scripts/aidlc-evaluator/packages/shared/src/shared/io.py",
+      "type": "imports",
+      "label": "imports atomic_yaml_dump"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py",
+      "target": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/executor.py",
+      "type": "imports",
+      "label": "imports create_executor"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py",
+      "target": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/simulator.py",
+      "type": "imports",
+      "label": "imports create_simulator"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py",
+      "target": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py",
+      "type": "imports",
+      "label": "imports AidlcConfig, RunnerConfig"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py",
+      "target": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/metrics.py",
+      "type": "imports",
+      "label": "imports MetricsCollector"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py",
+      "target": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/post_run.py",
+      "type": "imports",
+      "label": "imports run_post_evaluation"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py",
+      "target": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/progress.py",
+      "type": "imports",
+      "label": "imports AgentProgressHandler, SwarmProgressHook"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/executor.py",
+      "target": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py",
+      "type": "imports",
+      "label": "imports ExecutionConfig, ModelConfig"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/executor.py",
+      "target": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/file_ops.py",
+      "type": "imports",
+      "label": "imports make_file_tools"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/executor.py",
+      "target": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/rule_loader.py",
+      "type": "imports",
+      "label": "imports make_rule_loader"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/executor.py",
+      "target": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/run_command.py",
+      "type": "imports",
+      "label": "imports make_run_command"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/simulator.py",
+      "target": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py",
+      "type": "imports",
+      "label": "imports ModelConfig"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/simulator.py",
+      "target": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/file_ops.py",
+      "type": "imports",
+      "label": "imports make_file_tools"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/run_command.py",
+      "target": "file:scripts/aidlc-evaluator/packages/shared/src/shared/credential_scrubber.py",
+      "type": "imports",
+      "label": "imports scrub_credentials"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/post_run.py",
+      "target": "file:scripts/aidlc-evaluator/packages/shared/src/shared/io.py",
+      "type": "imports",
+      "label": "imports atomic_yaml_dump"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/post_run.py",
+      "target": "file:scripts/aidlc-evaluator/packages/shared/src/shared/sandbox.py",
+      "type": "imports",
+      "label": "imports is_docker_available, sandbox_run"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/post_run.py",
+      "target": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py",
+      "type": "imports",
+      "label": "imports RunnerConfig"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py",
+      "target": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/document.py",
+      "type": "imports",
+      "label": "imports DocumentPair"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py",
+      "target": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/models.py",
+      "type": "imports",
+      "label": "imports DocumentScore"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/comparator.py",
+      "target": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/document.py",
+      "type": "imports",
+      "label": "imports load_documents, pair_documents"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/comparator.py",
+      "target": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/models.py",
+      "type": "imports",
+      "label": "imports ComparisonResult, PhaseScore"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/comparator.py",
+      "target": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py",
+      "type": "imports",
+      "label": "imports LlmScorer, Scorer"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/comparator.py",
+      "target": "file:scripts/aidlc-evaluator/packages/shared/src/shared/io.py",
+      "type": "imports",
+      "label": "imports atomic_yaml_dump"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/scanner.py",
+      "target": "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py",
+      "type": "imports",
+      "label": "imports run_ruff, run_bandit, run_eslint, run_npm_audit, run_semgrep, run_cpd"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/scanner.py",
+      "target": "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/models.py",
+      "type": "imports",
+      "label": "imports QualityReport, ToolResult"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py",
+      "target": "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/models.py",
+      "type": "imports",
+      "label": "imports DuplicationFinding, LintFinding, SecurityFinding, ToolResult"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/collector.py",
+      "target": "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/baseline.py",
+      "type": "imports",
+      "label": "used by baseline for ReportData"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/baseline.py",
+      "target": "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/collector.py",
+      "type": "imports",
+      "label": "imports ReportData, collect"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/runner.py",
+      "target": "file:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/server.py",
+      "type": "imports",
+      "label": "imports ServerProcess"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/runner.py",
+      "target": "file:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/spec.py",
+      "type": "imports",
+      "label": "imports ContractSpec, TestCase"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/server.py",
+      "target": "file:scripts/aidlc-evaluator/packages/shared/src/shared/sandbox.py",
+      "type": "imports",
+      "label": "imports is_docker_available, sandbox_run_detached, sandbox_stop, sandbox_logs, sandbox_is_running"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/gate.py",
+      "target": "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/models.py",
+      "type": "imports",
+      "label": "imports GateResult, RunData, RunType, TrendData"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/collector.py",
+      "target": "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/models.py",
+      "type": "imports",
+      "label": "imports RunData, TrendData, BaselineMetrics, SemVer, etc."
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/orchestrator.py",
+      "target": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapter.py",
+      "type": "imports",
+      "label": "imports AdapterConfig, AdapterResult, IDEAdapter"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/orchestrator.py",
+      "target": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/normalizer.py",
+      "type": "imports",
+      "label": "imports normalize_output"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/registry.py",
+      "target": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapter.py",
+      "type": "imports",
+      "label": "imports IDEAdapter"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/kiro.py",
+      "target": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapter.py",
+      "type": "imports",
+      "label": "imports AdapterConfig, AdapterResult, IDEAdapter"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/kiro.py",
+      "target": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/normalizer.py",
+      "type": "imports",
+      "label": "imports normalize_output"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/kiro.py",
+      "target": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/prompt_template.py",
+      "type": "imports",
+      "label": "imports render_prompt"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/orchestrator.py",
+      "target": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapter.py",
+      "type": "imports",
+      "label": "imports AdapterConfig, AdapterResult, CLIAdapter"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/orchestrator.py",
+      "target": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/normalizer.py",
+      "type": "imports",
+      "label": "imports normalize_output, _count_workspace_files, _count_doc_files"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/registry.py",
+      "target": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapter.py",
+      "type": "imports",
+      "label": "imports CLIAdapter"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapters/kiro_cli.py",
+      "target": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapter.py",
+      "type": "imports",
+      "label": "imports AdapterConfig, AdapterResult, CLIAdapter"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapters/kiro_cli.py",
+      "target": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/normalizer.py",
+      "type": "imports",
+      "label": "imports normalize_output"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapters/kiro_cli.py",
+      "target": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/prompt_template.py",
+      "type": "imports",
+      "label": "imports render_prompt"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/scripts/run_evaluation.py",
+      "target": "file:scripts/aidlc-evaluator/packages/shared/src/shared/io.py",
+      "type": "imports",
+      "label": "imports atomic_yaml_dump"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/scripts/run_evaluation.py",
+      "target": "file:scripts/aidlc-evaluator/packages/shared/src/shared/scenario.py",
+      "type": "imports",
+      "label": "imports resolve_scenario"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/scripts/run_cli_evaluation.py",
+      "target": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/registry.py",
+      "type": "imports",
+      "label": "imports get_adapter, list_adapters"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/scripts/run_cli_evaluation.py",
+      "target": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/orchestrator.py",
+      "type": "imports",
+      "label": "imports run_cli_evaluation"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/scripts/run_ide_evaluation.py",
+      "target": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/registry.py",
+      "type": "imports",
+      "label": "imports get_adapter, list_adapters"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/scripts/run_ide_evaluation.py",
+      "target": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/orchestrator.py",
+      "type": "imports",
+      "label": "imports run_ide_evaluation"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/scripts/run_ide_evaluation.py",
+      "target": "file:scripts/aidlc-evaluator/packages/shared/src/shared/scenario.py",
+      "type": "imports",
+      "label": "imports resolve_scenario"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py",
+      "target": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py:run",
+      "type": "contains",
+      "label": "defines run()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py",
+      "target": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py:create_run_folder",
+      "type": "contains",
+      "label": "defines create_run_folder()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py",
+      "target": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py:setup_rules",
+      "type": "contains",
+      "label": "defines setup_rules()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py",
+      "target": "class:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py:RunnerConfig",
+      "type": "contains",
+      "label": "defines RunnerConfig"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py",
+      "target": "class:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py:AidlcConfig",
+      "type": "contains",
+      "label": "defines AidlcConfig"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py",
+      "target": "class:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/config.py:ExecutionConfig",
+      "type": "contains",
+      "label": "defines ExecutionConfig"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/metrics.py",
+      "target": "class:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/metrics.py:MetricsCollector",
+      "type": "contains",
+      "label": "defines MetricsCollector"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/progress.py",
+      "target": "class:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/progress.py:AgentProgressHandler",
+      "type": "contains",
+      "label": "defines AgentProgressHandler"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/progress.py",
+      "target": "class:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/progress.py:SwarmProgressHook",
+      "type": "contains",
+      "label": "defines SwarmProgressHook"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/executor.py",
+      "target": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/executor.py:create_executor",
+      "type": "contains",
+      "label": "defines create_executor()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/simulator.py",
+      "target": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/simulator.py:create_simulator",
+      "type": "contains",
+      "label": "defines create_simulator()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/file_ops.py",
+      "target": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/file_ops.py:make_file_tools",
+      "type": "contains",
+      "label": "defines make_file_tools()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/rule_loader.py",
+      "target": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/rule_loader.py:make_rule_loader",
+      "type": "contains",
+      "label": "defines make_rule_loader()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/run_command.py",
+      "target": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/run_command.py:make_run_command",
+      "type": "contains",
+      "label": "defines make_run_command()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/post_run.py",
+      "target": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/post_run.py:run_post_evaluation",
+      "type": "contains",
+      "label": "defines run_post_evaluation()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py",
+      "target": "class:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py:HeuristicScorer",
+      "type": "contains",
+      "label": "defines HeuristicScorer"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py",
+      "target": "class:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py:LlmScorer",
+      "type": "contains",
+      "label": "defines LlmScorer"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/models.py",
+      "target": "class:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/models.py:DocumentScore",
+      "type": "contains",
+      "label": "defines DocumentScore"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/models.py",
+      "target": "class:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/models.py:ComparisonResult",
+      "type": "contains",
+      "label": "defines ComparisonResult"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/comparator.py",
+      "target": "function:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/comparator.py:compare_runs",
+      "type": "contains",
+      "label": "defines compare_runs()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py",
+      "target": "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py:run_ruff",
+      "type": "contains",
+      "label": "defines run_ruff()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py",
+      "target": "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py:run_bandit",
+      "type": "contains",
+      "label": "defines run_bandit()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py",
+      "target": "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py:run_semgrep",
+      "type": "contains",
+      "label": "defines run_semgrep()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py",
+      "target": "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py:run_cpd",
+      "type": "contains",
+      "label": "defines run_cpd()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/scanner.py",
+      "target": "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/scanner.py:scan_workspace",
+      "type": "contains",
+      "label": "defines scan_workspace()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/models.py",
+      "target": "class:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/models.py:QualityReport",
+      "type": "contains",
+      "label": "defines QualityReport"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/collector.py",
+      "target": "function:scripts/aidlc-evaluator/packages/reporting/src/reporting/collector.py:collect",
+      "type": "contains",
+      "label": "defines collect()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/collector.py",
+      "target": "class:scripts/aidlc-evaluator/packages/reporting/src/reporting/collector.py:ReportData",
+      "type": "contains",
+      "label": "defines ReportData"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/baseline.py",
+      "target": "class:scripts/aidlc-evaluator/packages/reporting/src/reporting/baseline.py:BaselineMetrics",
+      "type": "contains",
+      "label": "defines BaselineMetrics"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/baseline.py",
+      "target": "function:scripts/aidlc-evaluator/packages/reporting/src/reporting/baseline.py:extract_baseline",
+      "type": "contains",
+      "label": "defines extract_baseline()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapter.py",
+      "target": "class:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapter.py:IDEAdapter",
+      "type": "contains",
+      "label": "defines IDEAdapter"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/kiro.py",
+      "target": "class:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/kiro.py:KiroAdapter",
+      "type": "contains",
+      "label": "defines KiroAdapter"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/orchestrator.py",
+      "target": "function:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/orchestrator.py:run_ide_evaluation",
+      "type": "contains",
+      "label": "defines run_ide_evaluation()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/normalizer.py",
+      "target": "function:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/normalizer.py:normalize_output",
+      "type": "contains",
+      "label": "defines normalize_output()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapter.py",
+      "target": "class:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapter.py:CLIAdapter",
+      "type": "contains",
+      "label": "defines CLIAdapter"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapters/kiro_cli.py",
+      "target": "class:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapters/kiro_cli.py:KiroCLIAdapter",
+      "type": "contains",
+      "label": "defines KiroCLIAdapter"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/orchestrator.py",
+      "target": "function:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/orchestrator.py:run_cli_evaluation",
+      "type": "contains",
+      "label": "defines run_cli_evaluation()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/runner.py",
+      "target": "class:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/runner.py:ContractTestResults",
+      "type": "contains",
+      "label": "defines ContractTestResults"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/runner.py",
+      "target": "function:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/runner.py:run_contract_tests",
+      "type": "contains",
+      "label": "defines run_contract_tests()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/server.py",
+      "target": "class:scripts/aidlc-evaluator/packages/contracttest/src/contracttest/server.py:ServerProcess",
+      "type": "contains",
+      "label": "defines ServerProcess"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/collector.py",
+      "target": "function:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/collector.py:collect_trend_data",
+      "type": "contains",
+      "label": "defines collect_trend_data()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/gate.py",
+      "target": "function:scripts/aidlc-evaluator/packages/trend-reports/src/trend_reports/gate.py:check_regressions",
+      "type": "contains",
+      "label": "defines check_regressions()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/shared/src/shared/scenario.py",
+      "target": "class:scripts/aidlc-evaluator/packages/shared/src/shared/scenario.py:Scenario",
+      "type": "contains",
+      "label": "defines Scenario"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/shared/src/shared/scenario.py",
+      "target": "function:scripts/aidlc-evaluator/packages/shared/src/shared/scenario.py:resolve_scenario",
+      "type": "contains",
+      "label": "defines resolve_scenario()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/shared/src/shared/io.py",
+      "target": "function:scripts/aidlc-evaluator/packages/shared/src/shared/io.py:atomic_yaml_dump",
+      "type": "contains",
+      "label": "defines atomic_yaml_dump()"
+    },
+    {
+      "source": "file:scripts/aidlc-evaluator/packages/shared/src/shared/credential_scrubber.py",
+      "target": "function:scripts/aidlc-evaluator/packages/shared/src/shared/credential_scrubber.py:scrub_credentials",
+      "type": "contains",
+      "label": "defines scrub_credentials()"
+    },
+    {
+      "source": "document:scripts/aidlc-evaluator/ARCHITECTURE.md",
+      "target": "file:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py",
+      "type": "documents",
+      "label": "documents execution pipeline"
+    },
+    {
+      "source": "document:scripts/aidlc-evaluator/ARCHITECTURE.md",
+      "target": "file:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py",
+      "type": "documents",
+      "label": "documents qualitative evaluation"
+    },
+    {
+      "source": "document:scripts/aidlc-evaluator/ARCHITECTURE.md",
+      "target": "file:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/scanner.py",
+      "type": "documents",
+      "label": "documents quantitative evaluation"
+    },
+    {
+      "source": "document:scripts/aidlc-evaluator/ARCHITECTURE.md",
+      "target": "file:scripts/aidlc-evaluator/packages/reporting/src/reporting/collector.py",
+      "type": "documents",
+      "label": "documents reporting"
+    },
+    {
+      "source": "document:scripts/aidlc-evaluator/docs/ide-harness-design.md",
+      "target": "file:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapter.py",
+      "type": "documents",
+      "label": "documents IDE harness design"
+    },
+    {
+      "source": "document:scripts/aidlc-evaluator/docs/extension-hook-testing.md",
+      "target": "file:scripts/aidlc-evaluator/scripts/run_extension_test.py",
+      "type": "documents",
+      "label": "documents extension testing"
+    },
+    {
+      "source": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py:run",
+      "target": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py:create_run_folder",
+      "type": "calls",
+      "label": "creates run folder"
+    },
+    {
+      "source": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py:run",
+      "target": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py:setup_rules",
+      "type": "calls",
+      "label": "sets up rules"
+    },
+    {
+      "source": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py:run",
+      "target": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/executor.py:create_executor",
+      "type": "calls",
+      "label": "creates executor agent"
+    },
+    {
+      "source": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py:run",
+      "target": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/simulator.py:create_simulator",
+      "type": "calls",
+      "label": "creates simulator agent"
+    },
+    {
+      "source": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/runner.py:run",
+      "target": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/post_run.py:run_post_evaluation",
+      "type": "calls",
+      "label": "runs post-evaluation tests"
+    },
+    {
+      "source": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/executor.py:create_executor",
+      "target": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/file_ops.py:make_file_tools",
+      "type": "calls",
+      "label": "creates file tools"
+    },
+    {
+      "source": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/executor.py:create_executor",
+      "target": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/rule_loader.py:make_rule_loader",
+      "type": "calls",
+      "label": "creates rule loader"
+    },
+    {
+      "source": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/agents/executor.py:create_executor",
+      "target": "function:scripts/aidlc-evaluator/packages/execution/src/aidlc_runner/tools/run_command.py:make_run_command",
+      "type": "calls",
+      "label": "creates run command tool"
+    },
+    {
+      "source": "function:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/comparator.py:compare_runs",
+      "target": "class:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py:LlmScorer",
+      "type": "calls",
+      "label": "instantiates default scorer"
+    },
+    {
+      "source": "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/scanner.py:scan_workspace",
+      "target": "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py:run_ruff",
+      "type": "calls",
+      "label": "runs Python lint"
+    },
+    {
+      "source": "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/scanner.py:scan_workspace",
+      "target": "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py:run_bandit",
+      "type": "calls",
+      "label": "runs Python security"
+    },
+    {
+      "source": "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/scanner.py:scan_workspace",
+      "target": "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py:run_semgrep",
+      "type": "calls",
+      "label": "runs multi-lang security"
+    },
+    {
+      "source": "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/scanner.py:scan_workspace",
+      "target": "function:scripts/aidlc-evaluator/packages/quantitative/src/quantitative/analyzers.py:run_cpd",
+      "type": "calls",
+      "label": "runs code duplication"
+    },
+    {
+      "source": "class:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py:LlmScorer",
+      "target": "class:scripts/aidlc-evaluator/packages/qualitative/src/qualitative/scorer.py:HeuristicScorer",
+      "type": "calls",
+      "label": "falls back to on failure"
+    },
+    {
+      "source": "class:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapters/kiro.py:KiroAdapter",
+      "target": "class:scripts/aidlc-evaluator/packages/ide-harness/src/ide_harness/adapter.py:IDEAdapter",
+      "type": "imports",
+      "label": "extends IDEAdapter"
+    },
+    {
+      "source": "class:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapters/kiro_cli.py:KiroCLIAdapter",
+      "target": "class:scripts/aidlc-evaluator/packages/cli-harness/src/cli_harness/adapter.py:CLIAdapter",
+      "type": "imports",
+      "label": "extends CLIAdapter"
+    }
+  ]
+}

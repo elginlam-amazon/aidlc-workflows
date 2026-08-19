@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "issues": [],
+  "warnings": [],
+  "notes": [
+    "All 214 nodes have required fields (id, type, name, summary, tags)",
+    "All 264 edges reference valid nodes (no dangling)",
+    "Normalized label->name and path->filePath in batch-3 nodes",
+    "Node type distribution: file(75), document(64), function(26), class(20), config(19), pipeline(9), service(1)",
+    "Edge type distribution: imports(56), contains(46), documents(44), depends_on(40), related(39), calls(22), configures(14), triggers(3)"
+  ]
+}
