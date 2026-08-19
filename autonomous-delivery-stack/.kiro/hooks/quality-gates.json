@@ -8,7 +8,7 @@
       "matcher": "\\.(py|js|ts|java|go|rb)$",
       "action": {
         "type": "command",
-        "command": "node autonomous-delivery-stack/scripts/hooks/security-scan.js"
+        "command": "node scripts/hooks/security-scan.js"
       },
       "timeout": 30,
       "enabled": true
@@ -20,7 +20,7 @@
       "matcher": "^(execute_bash|executeBash|shell|bash|fs_write|fsWrite|write|str_replace|strReplace|fs_append|fsAppend|delete_file|deleteFile)$",
       "action": {
         "type": "command",
-        "command": "node autonomous-delivery-stack/scripts/hooks/validate-tool-use.js"
+        "command": "node scripts/hooks/validate-tool-use.js"
       },
       "timeout": 10,
       "enabled": true
@@ -41,7 +41,7 @@
       "trigger": "SessionStart",
       "action": {
         "type": "command",
-        "command": "node autonomous-delivery-stack/scripts/hooks/sync-knowledge-base.js"
+        "command": "node scripts/hooks/sync-knowledge-base.js"
       },
       "timeout": 60,
       "enabled": true
@@ -53,7 +53,7 @@
       "matcher": "^(execute_bash|executeBash|shell|bash)$",
       "action": {
         "type": "command",
-        "command": "node autonomous-delivery-stack/scripts/hooks/validate-commit-msg.js"
+        "command": "node scripts/hooks/validate-commit-msg.js"
       },
       "timeout": 10,
       "enabled": true
